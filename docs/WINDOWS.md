@@ -7,7 +7,7 @@
 - Un navigateur local. Aucun compte n'est nécessaire pour le diagnostic.
 - Pour les actions antivirus, Microsoft Defender doit être disponible et les autorisations demandées par l'application doivent être accordées.
 
-La version bureau a des tests automatisés sous Linux et des tests Windows simulés. Un EXE 0.6 non signé a été compilé sur [GitHub Actions](https://github.com/lolo321182/DeviceAtlas/actions/runs/40676403040). Son démarrage et son comportement doivent encore être vérifiés sur des PC Windows réels.
+La version bureau a des tests automatisés sous Linux et des tests Windows simulés. Un EXE 0.6.1 non signé incluant les conditions a été compilé sur [GitHub Actions](https://github.com/lolo321182/DeviceAtlas/actions/runs/40727726802). Son démarrage et son comportement doivent encore être vérifiés sur des PC Windows réels.
 
 ## Lancer les sources
 

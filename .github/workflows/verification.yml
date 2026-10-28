@@ -2,9 +2,6 @@ name: Vérifier les tests DeviceAtlas
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'tests/test_coffre.py'
 
 permissions:
   contents: read

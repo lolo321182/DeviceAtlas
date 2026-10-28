@@ -6,7 +6,7 @@
 - Un ordinateur avec Android Studio, le SDK Android comprenant la **plateforme API 35**, un JDK 17 compatible, Python 3.10+ et une connexion pour le premier build.
 - Le projet est dans `mobile/android`. L'interface et le répertoire communs se trouvent dans `mobile/shared`.
 
-Un APK debug 0.6 a été compilé sur [GitHub Actions](https://github.com/lolo321182/DeviceAtlas/actions/runs/40676305158) ; un APK antérieur avait aussi été compilé sur Windows avec Gradle. Aucune installation ni validation physique n'est confirmée ici. Le fichier debug est destiné aux essais et n'est pas un paquet de publication Play Store.
+Un APK debug 0.6.1 incluant les conditions a été compilé sur [GitHub Actions](https://github.com/lolo321182/DeviceAtlas/actions/runs/40727727090) ; un APK antérieur avait aussi été compilé sur Windows avec Gradle. Aucune installation ni validation physique n'est confirmée ici. Le fichier debug est destiné aux essais et n'est pas un paquet de publication Play Store.
 
 ## Vérifier Java et le SDK
 

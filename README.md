@@ -26,8 +26,8 @@
 
 | Plateforme | Ce qui existe | Ce qui reste à vérifier |
 |---|---|---|
-| Windows 10/11 | Application Python locale ; EXE 0.6 de test non signé compilé sur GitHub Actions ; intégration Defender si disponible | Démarrage et comportement sur des PC Windows réels à vérifier. |
-| Android 8+ | Projet natif Kotlin et répertoire hors ligne ; APK debug 0.6 compilé sur GitHub Actions. | Installation et fonctionnement sur des téléphones et tablettes réels, selon les modèles. |
+| Windows 10/11 | Application Python locale ; EXE 0.6.1 de test non signé compilé sur GitHub Actions ; intégration Defender si disponible | Démarrage et comportement sur des PC Windows réels à vérifier. |
+| Android 8+ | Projet natif Kotlin et répertoire hors ligne ; APK debug 0.6.1 compilé sur GitHub Actions. | Installation et fonctionnement sur des téléphones et tablettes réels, selon les modèles. |
 | iPhone et iPad, iOS/iPadOS 15+ | Projet Swift ; IPA 0.6 de test **non signé** compilé sur GitHub Actions. | Signature, installation et essais sur un appareil physique. L'IPA non signé n'est pas une version App Store. |
 | Linux | Application Python et paquet Debian 0.6.1 de test dans `dist/`, construit en conteneur. Les anciens paquets restent conservés. | Comportement sur les distributions et matériels réels. |
 | macOS | Application Python et script de démarrage pour Mac Intel ou Apple Silicon. | Essais sur de vrais Mac ; aucun installateur signé n'est fourni. |
@@ -56,17 +56,17 @@ Pour la version Android, ouvrez plutôt le [guide Android](docs/ANDROID.md). Un 
 
 ## Ajouter les fichiers que vous avez compilés
 
-**Attention :** les APK, EXE et IPA déjà présents à la racine ainsi que les artefacts 0.6 ci-dessous sont antérieurs à la licence intégrée dans les sources 0.6.1. Le DEB 0.6.1 dans `dist/` inclut les conditions. Pour Android et Windows, recompilez les sources actuelles avant de distribuer une nouvelle version. Vérifiez chaque fichier avant diffusion.
+**Attention :** les APK, EXE et IPA déjà présents à la racine et les anciens artefacts 0.6 sont antérieurs à la licence intégrée dans les sources 0.6.1. Les nouveaux APK et EXE 0.6.1 ci-dessous et le DEB 0.6.1 dans `dist/` incluent les conditions. Vérifiez chaque fichier avant diffusion.
 
 Les dossiers de [`fichiers/`](fichiers/README.md) expliquent où retrouver chaque type de fichier. Pour rendre des binaires téléchargeables, la méthode recommandée est de les ajouter à une **release GitHub** après vérification. Le [guide pas à pas](docs/AJOUTER_FICHIERS.md) explique quoi ajouter et comment conserver la visibilité privée du dépôt.
 
-### Récupérer les anciennes compilations 0.6
+### Récupérer les compilations de test
 
 Ouvrez l'exécution GitHub correspondante, puis téléchargez l'artefact en bas de la page. Décompressez le ZIP pour récupérer l'application. Les artefacts sont temporaires : GitHub les conserve sept jours pour ces workflows.
 
-- [APK Android debug](https://github.com/lolo321182/DeviceAtlas/actions/runs/40676305158)
-- [EXE Windows non signé](https://github.com/lolo321182/DeviceAtlas/actions/runs/40676403040)
-- [IPA iPhone/iPad non signé](https://github.com/lolo321182/DeviceAtlas/actions/runs/40676352765)
+- [APK Android debug 0.6.1](https://github.com/lolo321182/DeviceAtlas/actions/runs/40727727090)
+- [EXE Windows non signé 0.6.1](https://github.com/lolo321182/DeviceAtlas/actions/runs/40727726802)
+- [Ancien IPA iPhone/iPad non signé 0.6](https://github.com/lolo321182/DeviceAtlas/actions/runs/40676352765) : ne contient pas les nouvelles conditions 0.6.1.
 
 Les fichiers propres au PC de développement, les rapports, bases locales, clés et mots de passe ne doivent pas être ajoutés au dépôt. La compilation iPhone non signée ne demande pas de compte Apple à GitHub.
 

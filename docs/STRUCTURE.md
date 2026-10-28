@@ -11,6 +11,8 @@
 | `mobile/shared/` | Interface mobile, catalogue et scripts partagés. |
 | `mobile/sync_shared.py` | Synchronise les fichiers de réparation bureau vers mobile. |
 | `packaging/linux/` | Script de construction d'un paquet Debian de test. |
+| `protection/coffre.py` | Crée et restaure une copie chiffrée avec 7-Zip. |
+| `LICENSE.md` | Licence propriétaire et conditions d'utilisation. |
 | `dist/` | Paquet Debian disponible ; les sorties locales Windows peuvent aussi y être créées. |
 | `fichiers/` | Indications pour classer les binaires à ajouter ou publier. |
 | `tests/` | Tests Python et vérifications d'interface simulée. |

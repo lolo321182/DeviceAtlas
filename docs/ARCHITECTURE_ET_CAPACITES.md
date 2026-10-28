@@ -2,7 +2,7 @@
 
 ## Identité et périmètre
 
-Nom provisoire : **DeviceAtlas**. Cette version contient la base de bureau, un paquet Debian et les sources de deux clients mobiles. Un APK Android debug, un EXE Windows non signé et un IPA iOS non signé 0.6 ont été compilés sur GitHub Actions ; leur fonctionnement n'est pas encore validé sur des appareils réels. Le projet n'est pas encore un produit multiplateforme complet prêt à distribuer.
+Nom provisoire : **DeviceAtlas**. Cette version contient la base de bureau, un paquet Debian et les sources de deux clients mobiles. Un APK Android debug et un EXE Windows non signé 0.6.1, ainsi qu'un IPA iOS non signé 0.6, ont été compilés sur GitHub Actions ; leur fonctionnement n'est pas encore validé sur des appareils réels. Le projet n'est pas encore un produit multiplateforme complet prêt à distribuer.
 
 ## Organisation
 
@@ -38,7 +38,7 @@ Sur ordinateur, Python standard et SQLite permettent le lancement sans dépendan
 
 | Capacité | Windows 10/11 | Linux | macOS | Android | iOS / iPadOS |
 |---|---|---|---|---|---|
-| Application incluse | EXE 0.6 compilé sur GitHub Actions, PC réel non validé | Testé en conteneur; paquet Debian extrait et vérifié | Code partiel, non testé | APK debug 0.6 compilé sur GitHub Actions, appareil non validé | IPA 0.6 non signé compilé sur GitHub Actions, appareil non validé |
+| Application incluse | EXE 0.6.1 compilé sur GitHub Actions, PC réel non validé | Testé en conteneur; paquet Debian extrait et vérifié | Code partiel, non testé | APK debug 0.6.1 compilé sur GitHub Actions, appareil non validé | IPA 0.6 non signé compilé sur GitHub Actions, appareil non validé |
 | Identification système | CIM + Python | sysfs + Python | sysctl + Python | Fabricant, modèle et version via Build | Famille et version via UIDevice, pas le modèle exact |
 | CPU : modèle, activité, fréquence | CIM si exposé | `/proc`, activité entre deux relevés | Modèle et cœurs via sysctl; activité non évaluée | Non implémenté | Non implémenté |
 | Température CPU | Non implémentée | Certains capteurs hwmon identifiés CPU | Non implémentée | Non implémenté | Non implémenté |
