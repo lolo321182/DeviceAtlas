@@ -32,6 +32,6 @@ Sur une distribution avec `dpkg-deb` :
 python3 packaging/linux/build_deb.py
 ```
 
-Le script écrit `dist/DeviceAtlas_0.6.1_all.deb` et **refuse d'écraser** un fichier déjà présent. Conservez l'ancien paquet dans un autre dossier si vous souhaitez reconstruire. Il n'existe pas encore de paquet RPM ou AppImage validé dans ce projet.
+Les sources 0.6.2 écrivent `dist/DeviceAtlas_0.6.2_all.deb` et **refusent d'écraser** un fichier déjà présent. Pour reconstruire sans toucher à un ancien paquet, utilisez une nouvelle copie du projet. Le DEB contient les sources Python et les ressources lisibles. Il n'existe pas encore de paquet RPM ou AppImage validé dans ce projet.
 
 Voir aussi [Ajouter mes fichiers](AJOUTER_FICHIERS.md) pour joindre un paquet à une release.

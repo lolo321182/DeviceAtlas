@@ -180,7 +180,7 @@ La signature Apple et la notarisation sont distinctes. Compilez et testez sur l'
 
 Ce prototype n'est pas la version PC complète : il affiche la famille système et la charge si l'API l'expose, ainsi que la licence. Il ne lit pas les fichiers de la console, ne fait pas d'analyse antivirus et ne prédit pas l'usure. Il n'inclut pas encore le répertoire complet de réparation. Son fonctionnement réel sur Xbox n'est pas garanti.
 
-Installez Visual Studio avec la charge de travail UWP et le SDK Windows 10.0.19041. Ouvrez **Developer PowerShell for Visual Studio** à la racine du projet :
+Installez Visual Studio avec la charge de travail UWP et le SDK Windows 10.0.26100.0. Ouvrez **Developer PowerShell for Visual Studio** à la racine du projet :
 
 ```powershell
 $parent = Join-Path $env:USERPROFILE 'DeviceAtlas-builds'

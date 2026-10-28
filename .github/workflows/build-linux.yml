@@ -1,0 +1,33 @@
+name: Construire le paquet Linux Debian
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/build-linux.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  debian:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Construire et vérifier le paquet Debian
+        run: |
+          python packaging/linux/build_deb.py
+          dpkg-deb --info dist/DeviceAtlas_0.6.2_all.deb
+          dpkg-deb --contents dist/DeviceAtlas_0.6.2_all.deb > "$RUNNER_TEMP/debian-contents.txt"
+          grep -F 'atlas/deep_scan.py' "$RUNNER_TEMP/debian-contents.txt"
+      - name: Mettre le paquet contenant les sources en clair à disposition
+        uses: actions/upload-artifact@v6
+        with:
+          name: DeviceAtlas-Linux-DEB-sources-lisibles
+          path: dist/DeviceAtlas_0.6.2_all.deb
+          if-no-files-found: error
+          retention-days: 7
