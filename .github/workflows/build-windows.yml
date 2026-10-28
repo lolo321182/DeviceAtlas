@@ -1,0 +1,32 @@
+name: Construire DeviceAtlas pour Windows
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Installer les outils de compilation
+        run: python -m pip install -r requirements-build.txt
+      - name: Construire l'EXE de test
+        run: python -m PyInstaller --onefile --console --name DeviceAtlas --add-data "frontend:frontend" DeviceAtlas.py
+      - name: Vérifier la présence de l'EXE
+        shell: pwsh
+        run: |
+          if (-not (Test-Path 'dist/DeviceAtlas.exe')) { throw 'EXE introuvable après compilation' }
+      - name: Mettre l'EXE de test à disposition
+        uses: actions/upload-artifact@v6
+        with:
+          name: DeviceAtlas-Windows-test-non-signe
+          path: dist/DeviceAtlas.exe
+          if-no-files-found: error
+          retention-days: 7

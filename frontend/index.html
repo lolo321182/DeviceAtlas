@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101718">
+  <title>DeviceAtlas — Diagnostic local</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/repair_catalog.js" defer></script>
+  <script src="/app.js" defer></script>
+  <script src="/repair.js" defer></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" aria-label="Navigation principale">
+    <div class="brand"><span class="brand-mark">✳</span><span>device<span class="brand-light">atlas</span><small>DIAGNOSTIC STUDIO</small></span></div>
+    <p class="nav-label">ESPACE DE TRAVAIL</p>
+    <nav class="nav" aria-label="Sections">
+      <button class="nav-item active" data-page="overview"><span>◫</span>Vue d'ensemble</button>
+      <button class="nav-item" data-page="components"><span>▦</span>Composants</button>
+      <button class="nav-item" data-page="security"><span>✧</span>Sécurité et virus</button>
+      <button class="nav-item" data-page="history"><span>◷</span>Historique</button>
+      <button class="nav-item" data-page="repair"><span>⌁</span>Aide à la réparation</button>
+      <button class="nav-item" data-page="privacy"><span>◇</span>Confidentialité</button>
+    </nav>
+    <div class="side-bottom"><div class="privacy-icon">⌁</div><div><strong>Vos données restent ici.</strong><p>Analyse locale, sans compte.</p></div></div>
+    <div class="side-version">VERSION 0.5 · GUIDE HORS LIGNE</div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="breadcrumb">DEVICEATLAS <span>/</span> <span id="crumb">VUE D'ENSEMBLE</span></div><div class="local-pill"><span></span> CONNEXION LOCALE</div></header>
+    <div class="content">
+      <section id="page-overview" class="page active" aria-labelledby="overview-title">
+        <div class="intro"><div><p class="eyebrow"><span class="tiny-dot"></span> VOTRE ESPACE DE DIAGNOSTIC</p><h1 id="overview-title">Comprendre votre appareil,<br><em>en toute clarté.</em></h1><p class="lead">Des informations réelles, des limites expliquées et aucune prédiction inventée.</p></div><button id="scan-btn" class="button primary" disabled><span>✳</span> Analyser mon appareil <span class="arrow">↗</span></button></div>
+        <div id="error" class="error hidden" role="alert"></div>
+        <div id="admin-scan-option" class="panel admin-scan-option hidden"><label><input type="checkbox" id="include-fullscan" checked> <strong>Inclure une analyse antivirus complète avec Microsoft Defender</strong></label><p>Activé en mode administrateur. Une confirmation Windows sera demandée. L'analyse peut durer longtemps et Defender peut traiter automatiquement des fichiers selon ses réglages.</p></div>
+        <div class="hero-grid">
+          <article class="panel overview-card"><div class="panel-heading"><div><p class="micro">VUE D'ENSEMBLE</p><h2>Votre appareil</h2></div><span class="outline-tag">LECTURE LOCALE</span></div>
+            <div class="device-display"><div class="device-symbol"><span>✳</span></div><div><p class="device-kicker">APPAREIL ACTUEL</p><h3 id="device-model">Prêt pour l'analyse</h3><p id="device-os">Lancez une analyse pour afficher les informations disponibles.</p></div></div>
+            <div class="device-specs"><div><small>PROCESSEUR</small><strong id="device-cpu">—</strong></div><div><small>MÉMOIRE</small><strong id="device-memory">—</strong></div><div><small>DERNIÈRE ANALYSE</small><strong id="device-date">Jamais</strong></div></div>
+          </article>
+          <article class="panel lifetime-card"><div class="panel-heading"><div><p class="micro">DURÉE DE VIE</p><h2>Ce que nous savons</h2></div><span class="info-circle" aria-label="Information">i</span></div><div class="lifetime-symbol"><span>?</span></div><div><strong class="lifetime-title">Durée de vie de l'appareil : indisponible</strong><p class="muted">Les données actuelles ne permettent pas de prévoir de manière fiable la date de panne de votre appareil.</p><strong class="lifetime-title">Tendance de la batterie</strong><p class="muted" id="battery-projection">Lancez une analyse pour consulter les données disponibles.</p><p class="muted" id="battery-projection-detail"></p></div><div class="fine-note">Une projection ne garantit pas la durée de vie.</div></article>
+        </div>
+        <div class="stat-grid"><article class="stat"><div class="stat-icon">▦</div><div><p>Mesures disponibles</p><strong id="measure-count">—</strong><small>sur l'ensemble de l'analyse</small></div></article><article class="stat"><div class="stat-icon">◇</div><div><p>Points à examiner</p><strong id="alert-count">—</strong><small>selon les données accessibles</small></div></article><article class="stat"><div class="stat-icon">◷</div><div><p>Historique local</p><strong id="history-status">Désactivé</strong><small>activable à tout moment</small></div></article></div>
+        <div id="scan-progress" class="panel progress-panel hidden" aria-live="polite"><div class="progress-heading"><div><p class="micro">LECTURE DE L'APPAREIL</p><h2 id="progress-title">Analyse de votre appareil</h2></div><strong id="progress-value">0 %</strong></div><div class="progress-track"><progress id="progress-bar" value="0" max="100" aria-label="Progression de la lecture de l'appareil"></progress></div><p id="progress-current" class="muted">Initialisation…</p><p class="muted">Cette progression concerne la lecture du matériel et des détections existantes. L'analyse antivirus complète possède son propre état dans Sécurité et virus.</p></div>
+        <div class="section-title"><div><p class="micro">DIAGNOSTIC</p><h2>Les éléments à comprendre</h2></div><button class="link-button" data-go="components">Voir tous les composants <span>↗</span></button></div>
+        <div id="findings" class="finding-list"><div class="empty-inline"><span>✳</span><div><strong>Tout commence par une analyse.</strong><p>Vos résultats apparaîtront ici, avec leurs limites.</p></div></div></div>
+        <div class="section-title"><div><p class="micro">EXPLICATIONS LOCALES</p><h2>Comprendre mes résultats</h2></div></div>
+        <div class="panel text-panel"><p>Choisissez une question : les réponses sont produites par des règles locales à partir des mesures affichées.</p><div class="button-row"><button class="button secondary explain" data-topic="battery">Ma batterie</button><button class="button secondary explain" data-topic="storage">Mon stockage</button><button class="button secondary explain" data-topic="memory">Ma mémoire</button></div><p id="explanation" aria-live="polite">Lancez une analyse pour obtenir des explications adaptées aux données disponibles.</p></div>
+        <div class="section-title log-heading"><div><p class="micro">TRANSPARENCE</p><h2>Journal d'analyse</h2></div><label class="toggle-label"><input type="checkbox" id="expert-toggle"> Mode expert</label></div>
+        <div id="simple-log" class="panel simple-log">Les opérations réellement exécutées apparaîtront pendant l'analyse.</div><div id="expert-log" class="terminal hidden" aria-live="polite"></div>
+      </section>
+      <section id="page-components" class="page" aria-labelledby="components-title"><p class="eyebrow"><span class="tiny-dot"></span> RÉSULTATS DÉTAILLÉS</p><h1 id="components-title">Vos composants,<br><em>sans boîte noire.</em></h1><p class="lead">Chaque valeur indique sa source et sa nature. « Non disponible » signifie qu'aucune donnée exploitable n'a été obtenue.</p><div id="component-list" class="component-grid"><div class="panel blank-state"><h2>Aucune analyse pour le moment</h2><p>Lancez d'abord l'analyse depuis la vue d'ensemble.</p><button class="button secondary" data-go="overview">Retour à l'accueil</button></div></div></section>
+      <section id="page-security" class="page" aria-labelledby="security-title"><p class="eyebrow"><span class="tiny-dot"></span> MICROSOFT DEFENDER · WINDOWS</p><h1 id="security-title">Sécurité de l'appareil,<br><em>menaces et actions.</em></h1><p class="lead">Consultez les détections connues, lancez une analyse complète et demandez le traitement des menaces actives. Les exclusions Defender restent applicables.</p><div class="panel security-action"><div class="panel-heading"><div><p class="micro">ANALYSE ANTIVIRUS</p><h2 id="security-admin-status">Vérification du mode d'exécution…</h2></div><span class="outline-tag">WINDOWS</span></div><p id="security-job" class="muted">Aucune action antivirus demandée.</p><div class="button-row"><button id="start-fullscan" class="button primary" disabled>Analyse antivirus complète</button><button id="refresh-security" class="button secondary">Actualiser le rapport</button></div><p class="muted">L'analyse utilise le moteur installé de Microsoft Defender, ne donne pas de pourcentage de progression et peut durer plusieurs heures. Defender peut appliquer automatiquement ses règles de traitement.</p></div><div class="section-title"><div><p class="micro">RAPPORT DE DÉTECTION</p><h2>Protection et menaces</h2></div></div><div id="security-report" class="security-report"><div class="panel history-empty">Lancez l'analyse de l'appareil pour consulter l'état Defender et les détections connues.</div></div><div class="panel security-action"><p class="micro">ACTION SUR TOUTES LES MENACES ACTIVES</p><h2>Demander le traitement à Defender</h2><p class="muted">Le bouton concerne toutes les menaces actives connues de Defender. Il peut mettre des fichiers en quarantaine ou les supprimer. Une confirmation Windows est obligatoire.</p><div class="button-row"><button id="remediate-threats" class="button warning" disabled>Traiter les menaces actives</button></div><p class="muted">Pour traiter une détection individuellement : ouvrez Sécurité Windows → Protection contre les virus et menaces → Historique de protection, choisissez la détection et suivez l'action proposée.</p></div></section>
+      <section id="page-history" class="page" aria-labelledby="history-title"><p class="eyebrow"><span class="tiny-dot"></span> SUIVI DANS LE TEMPS</p><h1 id="history-title">Votre historique,<br><em>à votre rythme.</em></h1><p class="lead">L'enregistrement est facultatif. Seules les futures analyses seront sauvegardées sur cet appareil après activation.</p><div class="panel settings-row"><div><h2>Enregistrer mes analyses localement</h2><p>Vous pouvez désactiver cet enregistrement et effacer l'historique à tout moment. Les rapports enregistrés restent sur votre appareil.</p></div><label class="switch"><input type="checkbox" id="history-toggle" aria-label="Activer l'historique local"><span></span></label></div><div class="section-title"><div><p class="micro">ANALYSES ENREGISTRÉES</p><h2>Évolution</h2></div><button class="link-button danger" id="clear-history">Effacer l'historique</button></div><div id="history-list" class="history-list"></div></section>
+      <section id="page-repair" class="page" aria-labelledby="repair-title">
+        <p class="eyebrow"><span class="tiny-dot"></span> RÉPERTOIRE HORS LIGNE</p>
+        <h1 id="repair-title">Un problème ?<br><em>Une piste adaptée.</em></h1>
+        <p class="lead">Choisissez votre appareil et décrivez le symptôme. Chaque fiche distingue les faits, les causes possibles et les réparations à envisager.</p>
+        <div class="panel repair-browser">
+          <div class="repair-browser-head"><div><p class="micro">BIBLIOTHÈQUE DE RÉPARATION</p><h2>Trouver une solution</h2></div><span id="repair-total" class="outline-tag">CHARGEMENT</span></div>
+          <div class="repair-filters">
+            <label>Votre appareil<select id="repair-device"><option value="all">Tous les appareils</option></select></label>
+            <label>Catégorie<select id="repair-category"><option value="all">Toutes les catégories</option></select></label>
+            <label>Rechercher<input id="repair-search" type="search" placeholder="Ex. écran en 4 morceaux" autocomplete="off"></label>
+          </div>
+          <p class="muted">Le répertoire fonctionne sans IA ni connexion Internet. Les réparations et menus peuvent varier selon le modèle.</p>
+        </div>
+        <div id="repair-results-view">
+          <div class="section-title"><div><p class="micro">PROBLÈMES ET SOLUTIONS</p><h2>Résultats</h2></div><span id="repair-count" class="muted"></span></div>
+          <div id="repair-list" class="repair-list"></div>
+          <div class="repair-pagination"><button id="repair-prev" class="button secondary" type="button">← Précédent</button><span id="repair-page" class="muted"></span><button id="repair-next" class="button secondary" type="button">Suivant →</button></div>
+        </div>
+        <div id="repair-detail" class="panel repair-detail hidden" aria-live="polite"></div>
+      </section>
+      <section id="page-privacy" class="page" aria-labelledby="privacy-title"><p class="eyebrow"><span class="tiny-dot"></span> DONNÉES ET LIMITES</p><h1 id="privacy-title">Votre appareil.<br><em>Vos données.</em></h1><p class="lead">Les diagnostics et le répertoire de réparation sont consultés localement. Microsoft Defender peut utiliser ses propres fonctions cloud selon les réglages Windows.</p><div class="privacy-grid"><article class="panel text-panel"><div class="stat-icon">◇</div><h2>Local par défaut</h2><p>L'historique est désactivé au départ. Si vous l'activez, les rapports sont enregistrés localement dans votre profil utilisateur.</p><button class="link-button" data-go="history">Gérer l'historique ↗</button></article><article class="panel text-panel"><div class="stat-icon">⌘</div><h2>Des lectures limitées</h2><p>L'application ne contourne pas les protections du système et ne lance pas de test de charge. Certaines données peuvent nécessiter des autorisations ou être inaccessibles.</p></article><article class="panel text-panel"><div class="stat-icon">⌁</div><h2>Des conclusions honnêtes</h2><p>La santé d'un disque ne peut pas être garantie par un statut SMART normal. Aucun score de santé global ni date de panne ne sont calculés.</p></article><article class="panel text-panel"><div class="stat-icon">↗</div><h2>Exporter un rapport</h2><p>Après une analyse, exportez les données au format JSON ou imprimez un rapport depuis le navigateur en choisissant « Enregistrer en PDF ».</p><div class="button-row"><button id="export-json" class="button secondary" disabled>Exporter JSON</button><button id="export-pdf" class="button secondary" disabled>Imprimer / PDF</button></div></article></div></section>
+      <footer><span>DEVICEATLAS · VERSION 0.5</span><span>Des données, pas des suppositions.</span></footer>
+    </div>
+  </main>
+</div>
+<div id="toast" class="toast hidden" role="status"></div>
+<div id="print-report" class="print-report"></div>
+</body>
+</html>

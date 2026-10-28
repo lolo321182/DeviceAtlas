@@ -1,0 +1,76 @@
+name: Compiler DeviceAtlas pour iPhone et iPad
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  iphone:
+    name: Construire l'IPA de test non signé
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - name: Récupérer le projet
+        uses: actions/checkout@v6
+
+      - name: Vérifier Xcode et le projet
+        run: |
+          xcodebuild -version
+          xcodebuild -list -project mobile/ios/DeviceAtlas.xcodeproj
+
+      - name: Compiler pour iPhone et iPad sans certificat
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild \
+            -project mobile/ios/DeviceAtlas.xcodeproj \
+            -scheme DeviceAtlas \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/DeviceAtlasBuild" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            clean build
+
+      - name: Préparer l'IPA non signé
+        shell: bash
+        run: |
+          set -euo pipefail
+          app="$RUNNER_TEMP/DeviceAtlasBuild/Build/Products/Release-iphoneos/DeviceAtlas.app"
+          test -x "$app/DeviceAtlas"
+          output="$RUNNER_TEMP/DeviceAtlas-iOS"
+          mkdir -p "$output/Payload"
+          cp -R "$app" "$output/Payload/DeviceAtlas.app"
+          cd "$output"
+          ditto -c -k --keepParent Payload DeviceAtlas-iPhone-non-signe.ipa
+          cat > LISEZ-MOI.txt <<'EOF'
+          DeviceAtlas pour iPhone et iPad - version de test NON SIGNÉE
+
+          Cet IPA a été compilé sans certificat Apple. Il ne peut pas être
+          installé directement, publié sur l'App Store ou envoyé sur TestFlight.
+          Pour un essai personnel sur Windows, AltStore Classic / AltServer peut
+          tenter de signer et installer un IPA avec votre compte Apple. Cette
+          installation nécessite une configuration supplémentaire, un appareil
+          compatible et une connexion au PC; les applications installées avec
+          un compte gratuit doivent généralement être renouvelées tous les 7 jours.
+          La compatibilité et la signature restent à tester sur votre appareil.
+          Ne transmettez jamais votre mot de passe Apple dans un rapport ou à
+          une autre personne.
+          EOF
+          {
+            echo '### Résultat iPhone/iPad'
+            echo 'Un IPA non signé est disponible dans les artefacts de cette exécution.'
+            echo 'Il nécessite une signature avant installation et ne constitue pas une version App Store.'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Mettre l'IPA à disposition
+        uses: actions/upload-artifact@v6
+        with:
+          name: DeviceAtlas-iPhone-test-non-signe
+          path: |
+            ${{ runner.temp }}/DeviceAtlas-iOS/DeviceAtlas-iPhone-non-signe.ipa
+            ${{ runner.temp }}/DeviceAtlas-iOS/LISEZ-MOI.txt
+          if-no-files-found: error
+          retention-days: 7

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>DeviceAtlas mobile</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+  <script defer src="repair_catalog.js"></script>
+  <script defer src="repair.js"></script>
+</head>
+<body>
+<header class="header"><div class="brand"><span class="brand-mark">✳</span><div>device<span>atlas</span><small>VERSION MOBILE · HORS LIGNE</small></div></div><span class="local-pill">● LOCAL</span></header>
+<main class="main">
+  <div class="tabs" role="tablist" aria-label="Navigation">
+    <button class="tab active" type="button" data-page="diagnostic" role="tab" aria-selected="true">Diagnostic</button>
+    <button class="tab" type="button" data-page="repair" role="tab" aria-selected="false">Réparation</button>
+    <button class="tab" type="button" data-page="limits" role="tab" aria-selected="false">Limites</button>
+  </div>
+  <section class="page active" id="page-diagnostic" role="tabpanel">
+    <p class="micro">VOTRE APPAREIL · LECTURE LOCALE</p>
+    <h1>Votre appareil,<br><em>sans suppositions.</em></h1>
+    <p class="lead">Consultez les informations réellement fournies par votre téléphone ou votre tablette.</p>
+    <button class="button primary full" id="scan" type="button">✳ &nbsp; Analyser mon appareil <span>↗</span></button>
+    <div class="panel status" id="diagnostic-status" role="status">Aucune lecture pour le moment.</div>
+    <div id="metrics" class="metrics" aria-live="polite"></div>
+    <div id="report-actions" class="hidden"><button class="button secondary full" type="button" id="share-report">Partager le rapport texte</button><p class="muted">Le partage s'ouvre uniquement quand vous le demandez. Vérifiez le destinataire et le contenu avant l'envoi.</p></div>
+    <div class="panel insight"><div class="symbol">?</div><div><strong>Durée de vie : non déterminable</strong><p>Le niveau de charge ne révèle pas l'usure de la batterie. Aucune date de panne n'est inventée.</p></div></div>
+  </section>
+  <section class="page" id="page-repair" role="tabpanel">
+    <p class="micro">RÉPERTOIRE HORS LIGNE</p><h1>Un problème ?<br><em>Une piste adaptée.</em></h1>
+    <p class="lead">Choisissez l'appareil, puis cherchez un symptôme ou une catégorie.</p>
+    <div class="panel repair-browser"><div class="panel-heading"><h2>Trouver une solution</h2><span id="repair-total" class="tag">CHARGEMENT</span></div>
+      <div class="filters"><label>Votre appareil<select id="repair-device"><option value="all">Tous les appareils</option></select></label><label>Catégorie<select id="repair-category"><option value="all">Toutes les catégories</option></select></label><label>Rechercher<input id="repair-search" type="search" placeholder="Ex. écran en 4 morceaux" autocomplete="off"></label></div>
+      <p class="muted">Les indications varient selon le modèle et ne remplacent pas un examen de l'appareil.</p>
+    </div>
+    <div id="repair-results-view"><div class="section-heading"><h2>Résultats</h2><span id="repair-count" class="muted"></span></div><div id="repair-list" class="repair-list"></div><div class="repair-pagination"><button id="repair-prev" class="button secondary" type="button">← Précédent</button><span id="repair-page" class="muted"></span><button id="repair-next" class="button secondary" type="button">Suivant →</button></div></div>
+    <div id="repair-detail" class="panel repair-detail hidden" aria-live="polite"></div>
+  </section>
+  <section class="page" id="page-limits" role="tabpanel"><p class="micro">TRANSPARENCE</p><h1>Ce que l'application<br><em>peut vraiment lire.</em></h1>
+    <div class="panel block"><h2>Des mesures, pas une expertise complète</h2><p>Le système communique certaines données générales et le niveau de charge. La disponibilité et la précision dépendent du modèle, de l'OS et des autorisations.</p></div>
+    <div class="panel block"><h2>Ce qui n'est pas analysé</h2><p>Les fichiers personnels, virus, l'usure interne des composants et la date de panne ne sont pas analysés. Les capacités de batterie non fournies sont indiquées comme indisponibles.</p></div>
+    <div class="panel block"><h2>Vos données restent sur l'appareil</h2><p>L'application ne demande aucun compte et ne transmet pas vos lectures. Le partage du rapport et l'ouverture d'une source externe ont lieu seulement à votre demande.</p></div>
+  </section>
+  <footer>DEVICEATLAS 0.5 · Des données, pas des suppositions.</footer>
+</main>
+</body>
+</html>

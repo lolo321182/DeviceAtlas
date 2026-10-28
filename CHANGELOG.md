@@ -1,0 +1,33 @@
+# Historique
+
+Les versions ci-dessous décrivent le développement observé, pas des versions commerciales validées.
+
+## 0.5.2 — préparation multiplateforme
+
+- Ajout de la compilation iPhone/iPad non signée sur Mac hébergé et d'un guide depuis Windows.
+- Le wrapper Gradle Android officiel est inclus et vérifié par empreinte SHA-256.
+- Un APK Android debug a été compilé sur Windows ; il reste à confirmer sur un appareil physique.
+- Un IPA non signé a été compilé sur un Mac GitHub Actions ; sa signature et son installation sur un iPhone restent à tester.
+- Documentation du dépôt, guides par plateforme et dossiers pour les fichiers de test.
+
+## 0.5 — projets mobiles
+
+- Projets Android Kotlin et iOS/iPadOS Swift, interface mobile locale, lectures natives limitées et partage texte.
+- Lanceur macOS et paquet Debian de test ; les versions bureau restent en Python.
+
+## 0.4 — répertoire de réparation
+
+- Répertoire hors ligne de 219 fiches, recherche, filtres et questions pour certains cas.
+- Retrait de l'interface et des routes IA ; le module historique reste dans les sources sans être chargé.
+
+## 0.3 — batterie
+
+- Lectures Windows supplémentaires, recherche de date de batterie déclarée et projection indicative soumise à des conditions strictes.
+
+## 0.2 — sécurité Windows
+
+- Intégration facultative de Microsoft Defender : informations accessibles, analyse complète et traitement de menaces actives après confirmation.
+
+## 0.1 — base
+
+- Serveur local, diagnostic, interface en français, rapports et historique facultatif.

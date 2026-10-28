@@ -1,0 +1,45 @@
+name: Signaler un problème
+description: Décrire une erreur reproductible sans partager de données privées.
+title: "[Problème] "
+body:
+  - type: markdown
+    attributes:
+      value: "Ne publiez pas de mots de passe, jetons, numéros de série, chemins personnels ou rapports privés. Pour une vulnérabilité, consultez SECURITY.md."
+  - type: input
+    id: version
+    attributes:
+      label: Version de DeviceAtlas
+      placeholder: "Ex. 0.5.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Plateforme
+      options:
+        - Windows
+        - Android
+        - iPhone ou iPad
+        - macOS
+        - Linux
+        - Autre
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Étapes pour reproduire
+      description: Indiquez les actions nécessaires sans transmettre vos données privées.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Résultat obtenu et résultat attendu
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Message d'erreur nettoyé
+      description: Retirez les chemins personnels, jetons, mots de passe et identifiants avant de coller une sortie.

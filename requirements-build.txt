@@ -1,0 +1,2 @@
+# Compilation uniquement, non nécessaire pour exécuter le projet en Python.
+pyinstaller==6.22.3

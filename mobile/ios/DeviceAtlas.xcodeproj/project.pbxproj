@@ -1,0 +1,33 @@
+// !$*UTF8*$!
+{
+  archiveVersion = 1;
+  classes = {};
+  objectVersion = 56;
+  objects = {
+    A10000000000000000000001 /* DeviceAtlasApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000001 /* DeviceAtlasApp.swift */; };
+    A10000000000000000000002 /* shared in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000003 /* shared */; };
+
+    A20000000000000000000001 /* DeviceAtlasApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceAtlasApp.swift; sourceTree = "<group>"; };
+    A20000000000000000000002 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+    A20000000000000000000003 /* shared */ = {isa = PBXFileReference; lastKnownFileType = folder; name = shared; path = ../shared; sourceTree = SOURCE_ROOT; };
+    A20000000000000000000004 /* DeviceAtlas.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DeviceAtlas.app; sourceTree = BUILT_PRODUCTS_DIR; };
+
+    A30000000000000000000001 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+    A40000000000000000000001 = {isa = PBXGroup; children = (A40000000000000000000002 /* DeviceAtlas */, A20000000000000000000003 /* shared */, A40000000000000000000003 /* Products */); sourceTree = "<group>"; };
+    A40000000000000000000002 /* DeviceAtlas */ = {isa = PBXGroup; path = DeviceAtlas; children = (A20000000000000000000001 /* DeviceAtlasApp.swift */, A20000000000000000000002 /* Info.plist */); sourceTree = "<group>"; };
+    A40000000000000000000003 /* Products */ = {isa = PBXGroup; name = Products; children = (A20000000000000000000004 /* DeviceAtlas.app */); sourceTree = "<group>"; };
+
+    A50000000000000000000001 /* DeviceAtlas */ = {isa = PBXNativeTarget; buildConfigurationList = A80000000000000000000002; buildPhases = (A70000000000000000000001 /* Sources */, A30000000000000000000001 /* Frameworks */, A60000000000000000000001 /* Resources */); buildRules = (); dependencies = (); name = DeviceAtlas; productName = DeviceAtlas; productReference = A20000000000000000000004 /* DeviceAtlas.app */; productType = "com.apple.product-type.application"; };
+    A50000000000000000000002 /* Project object */ = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = YES; LastSwiftUpdateCheck = 1600; LastUpgradeCheck = 1600; TargetAttributes = {A50000000000000000000001 = {CreatedOnToolsVersion = 16.0; }; }; }; buildConfigurationList = A80000000000000000000001; compatibilityVersion = "Xcode 14.0"; developmentRegion = fr; hasScannedForEncodings = 0; knownRegions = (fr, en, Base); mainGroup = A40000000000000000000001; productRefGroup = A40000000000000000000003; projectDirPath = ""; projectRoot = ""; targets = (A50000000000000000000001 /* DeviceAtlas */); };
+    A60000000000000000000001 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000002 /* shared in Resources */); runOnlyForDeploymentPostprocessing = 0; };
+    A70000000000000000000001 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000001 /* DeviceAtlasApp.swift in Sources */); runOnlyForDeploymentPostprocessing = 0; };
+
+    A90000000000000000000001 /* Project Debug */ = {isa = XCBuildConfiguration; buildSettings = {CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 15.0; SDKROOT = iphoneos; }; name = Debug; };
+    A90000000000000000000002 /* Project Release */ = {isa = XCBuildConfiguration; buildSettings = {CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 15.0; SDKROOT = iphoneos; }; name = Release; };
+    A90000000000000000000003 /* Target Debug */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 5; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = DeviceAtlas/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 15.0; MARKETING_VERSION = 0.5; PRODUCT_BUNDLE_IDENTIFIER = com.deviceatlas.mobile; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = iphoneos; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Debug; };
+    A90000000000000000000004 /* Target Release */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 5; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = DeviceAtlas/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 15.0; MARKETING_VERSION = 0.5; PRODUCT_BUNDLE_IDENTIFIER = com.deviceatlas.mobile; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = iphoneos; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Release; };
+    A80000000000000000000001 /* Project configurations */ = {isa = XCConfigurationList; buildConfigurations = (A90000000000000000000001, A90000000000000000000002); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+    A80000000000000000000002 /* Target configurations */ = {isa = XCConfigurationList; buildConfigurations = (A90000000000000000000003, A90000000000000000000004); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+  };
+  rootObject = A50000000000000000000002 /* Project object */;
+}

@@ -1,0 +1,36 @@
+name: Construire DeviceAtlas pour Android
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Vérifier le SDK préinstallé
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "${ANDROID_HOME:-}" ] || [ ! -f "$ANDROID_HOME/platforms/android-35/android.jar" ]; then
+            echo 'La plateforme Android API 35 est absente de la machine. Vérifiez le SDK du runner.' >&2
+            exit 1
+          fi
+      - name: Construire l'APK debug
+        working-directory: mobile/android
+        run: bash ./gradlew assembleDebug
+      - name: Mettre l'APK debug à disposition
+        uses: actions/upload-artifact@v6
+        with:
+          name: DeviceAtlas-Android-debug
+          path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7
