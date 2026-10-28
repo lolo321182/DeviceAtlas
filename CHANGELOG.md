@@ -2,6 +2,13 @@
 
 Les versions ci-dessous décrivent le développement observé, pas des versions commerciales validées.
 
+## 0.6.1 — licence et coffre local
+
+- Licence propriétaire : utilisation autorisée, modification, redistribution et revente interdites sans autorisation écrite, sous réserve des droits légaux et licences tierces.
+- Rappel des conditions intégré aux interfaces et texte complet inclus dans les ressources.
+- Outil facultatif de copie chiffrée au format 7z : mot de passe choisi localement, noms des fichiers chiffrés et aucune suppression des originaux.
+- Le coffre protège une copie, pas les fichiers en clair déjà présents dans le dépôt ou son historique. Aucune protection ne rend un programme exécuté impossible à modifier.
+
 ## 0.6 — vieillissement et fiabilité
 
 - Observations séparées pour batterie, stockage, matériel et logiciel ; aucune durée globale de panne inventée.

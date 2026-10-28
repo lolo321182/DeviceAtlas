@@ -55,6 +55,7 @@ class Handler(BaseHTTPRequestHandler):
         files = {"/": ("index.html", "text/html; charset=utf-8"),
                  "/app.js": ("app.js", "text/javascript; charset=utf-8"),
                  "/lifetime.js": ("lifetime.js", "text/javascript; charset=utf-8"),
+                 "/conditions.txt": ("conditions.txt", "text/plain; charset=utf-8"),
                  "/repair_catalog.js": ("repair_catalog.js", "text/javascript; charset=utf-8"),
                  "/repair.js": ("repair.js", "text/javascript; charset=utf-8"),
                  "/style.css": ("style.css", "text/css; charset=utf-8")}

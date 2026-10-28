@@ -2,6 +2,8 @@
 
 **Comprendre les données que son appareil fournit, identifier leurs limites et trouver des pistes de réparation.** DeviceAtlas réunit un diagnostic local pour ordinateur, des projets mobiles et un répertoire de réparation consultable hors ligne.
 
+> **Licence propriétaire : utilisation autorisée ; modification, revente et redistribution interdites sans autorisation écrite.** Consultez la [licence complète](LICENSE.md).
+
 > **État : version de développement et de test.** Les informations affichées dépendent des appareils et des systèmes. Une donnée absente ne prouve pas qu'un composant est sain. L'application ne connaît pas la date de panne d'un appareil et ne remplace ni un diagnostic professionnel ni une sauvegarde.
 
 ## Commencer
@@ -15,6 +17,7 @@
 | Démarrer sur Mac | [Guide macOS](docs/MACOS.md) |
 | Installer ou démarrer sur Linux | [Guide Linux](docs/LINUX.md) |
 | Ajouter les fichiers APK, EXE ou autres | [Ajouter mes fichiers](docs/AJOUTER_FICHIERS.md) |
+| Protéger et chiffrer une copie du projet | [Protection et licence](docs/PROTECTION_ET_LICENCE.md) |
 | Résoudre une erreur | [Dépannage](docs/DEPANNAGE.md) |
 | Comprendre les données et la confidentialité | [Confidentialité](docs/CONFIDENTIALITE.md) · [Capacités détaillées](docs/ARCHITECTURE_ET_CAPACITES.md) · [Vieillissement et fiabilité](docs/VIEILLISSEMENT_ET_FIABILITE.md) |
 | Comprendre le code et le tester | [Structure du projet](docs/STRUCTURE.md) · [Tests](docs/TESTS.md) |
@@ -26,7 +29,7 @@
 | Windows 10/11 | Application Python locale ; EXE 0.6 de test non signé compilé sur GitHub Actions ; intégration Defender si disponible | Démarrage et comportement sur des PC Windows réels à vérifier. |
 | Android 8+ | Projet natif Kotlin et répertoire hors ligne ; APK debug 0.6 compilé sur GitHub Actions. | Installation et fonctionnement sur des téléphones et tablettes réels, selon les modèles. |
 | iPhone et iPad, iOS/iPadOS 15+ | Projet Swift ; IPA 0.6 de test **non signé** compilé sur GitHub Actions. | Signature, installation et essais sur un appareil physique. L'IPA non signé n'est pas une version App Store. |
-| Linux | Application Python et paquet Debian 0.6 de test dans `dist/`, construit en conteneur. Le paquet 0.5 reste conservé. | Comportement sur les distributions et matériels réels. |
+| Linux | Application Python et paquet Debian 0.6.1 de test dans `dist/`, construit en conteneur. Les anciens paquets restent conservés. | Comportement sur les distributions et matériels réels. |
 | macOS | Application Python et script de démarrage pour Mac Intel ou Apple Silicon. | Essais sur de vrais Mac ; aucun installateur signé n'est fourni. |
 
 Les projets mobiles ne contiennent pas toutes les fonctions de la version ordinateur. Les captures de charge, mémoire ou stockage ne testent pas l'intégrité physique de ces composants.
@@ -53,11 +56,11 @@ Pour la version Android, ouvrez plutôt le [guide Android](docs/ANDROID.md). Un 
 
 ## Ajouter les fichiers que vous avez compilés
 
-**Attention :** l'APK et l'EXE déjà présents à la racine, l'ancien IPA et le DEB 0.5 sont antérieurs à la version 0.6. Le DEB 0.6 dans `dist/` et les nouvelles compilations GitHub ci-dessous incluent les nouvelles fonctions. Vérifiez les fichiers avant de les diffuser.
+**Attention :** les APK, EXE et IPA déjà présents à la racine ainsi que les artefacts 0.6 ci-dessous sont antérieurs à la licence intégrée dans les sources 0.6.1. Le DEB 0.6.1 dans `dist/` inclut les conditions. Pour Android et Windows, recompilez les sources actuelles avant de distribuer une nouvelle version. Vérifiez chaque fichier avant diffusion.
 
 Les dossiers de [`fichiers/`](fichiers/README.md) expliquent où retrouver chaque type de fichier. Pour rendre des binaires téléchargeables, la méthode recommandée est de les ajouter à une **release GitHub** après vérification. Le [guide pas à pas](docs/AJOUTER_FICHIERS.md) explique quoi ajouter et comment conserver la visibilité privée du dépôt.
 
-### Récupérer les compilations 0.6 réussies
+### Récupérer les anciennes compilations 0.6
 
 Ouvrez l'exécution GitHub correspondante, puis téléchargez l'artefact en bas de la page. Décompressez le ZIP pour récupérer l'application. Les artefacts sont temporaires : GitHub les conserve sept jours pour ces workflows.
 
@@ -89,4 +92,4 @@ Les tests d'interface utilisent un DOM simulé. Ils ne remplacent pas une instal
 - [Répertoire de réparation : sources et entretien](docs/REPERTOIRE_REPARATION.md)
 - [Ancien guide de démarrage conservé](LISEZ-MOI.md)
 
-Le propriétaire n'a pas encore choisi de licence de distribution pour l'ensemble du projet. Les dépendances et outils tiers conservent leurs propres licences.
+DeviceAtlas est fourni selon sa [licence d'utilisation propriétaire](LICENSE.md). Les dépendances et outils tiers conservent leurs propres licences.

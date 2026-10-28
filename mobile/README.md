@@ -1,4 +1,4 @@
-# DeviceAtlas mobile — version source 0.6
+# DeviceAtlas mobile — version source 0.6.1
 
 Deux applications natives distinctes utilisent une interface et un répertoire communs :
 
@@ -6,7 +6,7 @@ Deux applications natives distinctes utilisent une interface et un répertoire c
 - `ios/` : Swift et Xcode, iOS/iPadOS 15+, iPhone et iPad.
 - `shared/` : interface locale et mêmes fiches de réparation que la version ordinateur.
 
-Un [APK Android debug 0.6](https://github.com/lolo321182/DeviceAtlas/actions/runs/40676305158) et un [IPA iOS non signé 0.6](https://github.com/lolo321182/DeviceAtlas/actions/runs/40676352765) ont été compilés sur GitHub Actions ; leur installation et leur fonctionnement sur appareils réels ne sont pas encore confirmés. Les artefacts sont conservés sept jours. Le fichier IPA dans `fichiers/iPhone-iPad/` est une version antérieure conservée. Le fichier officiel `gradle-wrapper.jar` est inclus et vérifié; la première compilation téléchargera néanmoins Gradle et les dépendances. Les instructions détaillées se trouvent dans le `LISEZ-MOI.md` à la racine.
+Un [APK Android debug 0.6](https://github.com/lolo321182/DeviceAtlas/actions/runs/40676305158) et un [IPA iOS non signé 0.6](https://github.com/lolo321182/DeviceAtlas/actions/runs/40676352765) ont été compilés sur GitHub Actions ; leur installation et leur fonctionnement sur appareils réels ne sont pas encore confirmés. Les artefacts sont conservés sept jours et ne contiennent pas la nouvelle licence affichée dans les sources 0.6.1. Le fichier IPA dans `fichiers/iPhone-iPad/` est une version antérieure conservée. Le fichier officiel `gradle-wrapper.jar` est inclus et vérifié; la première compilation téléchargera néanmoins Gradle et les dépendances. Les instructions détaillées se trouvent dans le `LISEZ-MOI.md` à la racine.
 
 Pour reproduire la compilation iOS depuis Windows à l'aide d'un Mac GitHub Actions, voir `docs/CONSTRUIRE_IPHONE_SANS_MAC.md` à la racine. Le résultat est un IPA non signé nécessitant une étape distincte avant installation.
 

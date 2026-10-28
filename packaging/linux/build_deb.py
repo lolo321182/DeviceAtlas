@@ -5,7 +5,7 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
-OUTPUT = ROOT / "dist" / "DeviceAtlas_0.6_all.deb"
+OUTPUT = ROOT / "dist" / "DeviceAtlas_0.6.1_all.deb"
 
 def main():
     if not shutil.which("dpkg-deb"):
@@ -32,7 +32,7 @@ def main():
         shutil.copy2(ROOT / "LISEZ-MOI.md", doc / "LISEZ-MOI.md")
         control = stage / "DEBIAN" / "control"
         control.parent.mkdir()
-        control.write_text("Package: deviceatlas\nVersion: 0.6\nSection: utils\nPriority: optional\nArchitecture: all\nDepends: python3 (>= 3.10)\nMaintainer: DeviceAtlas contributors\nDescription: Diagnostic local et répertoire de réparation\n Données disponibles et limites expliquées, sans diagnostic inventé.\n", encoding="utf-8")
+        control.write_text("Package: deviceatlas\nVersion: 0.6.1\nSection: utils\nPriority: optional\nArchitecture: all\nDepends: python3 (>= 3.10)\nMaintainer: DeviceAtlas contributors\nDescription: Diagnostic local et répertoire de réparation\n Données disponibles et limites expliquées, sans diagnostic inventé.\n", encoding="utf-8")
         subprocess.run(["dpkg-deb", "--build", "--root-owner-group", str(stage), str(OUTPUT)], check=True)
     print(f"Paquet créé : {OUTPUT}")
 
