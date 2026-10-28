@@ -19,6 +19,8 @@ class CoffreTests(unittest.TestCase):
             with self.assertRaises(coffre.CoffreError): coffre.mot_de_passe(True)
         with patch('protection.coffre.getpass.getpass', side_effect=['phrase-à-accents-fixture','phrase-à-accents-fixture']):
             with self.assertRaises(coffre.CoffreError): coffre.mot_de_passe(True)
+        with patch('protection.coffre.getpass.getpass', side_effect=coffre.getpass.GetPassWarning('echo')):
+            with self.assertRaises(coffre.CoffreError): coffre.mot_de_passe(True)
 
     def test_arguments_hide_password_and_request_file_name_encryption(self):
         with tempfile.TemporaryDirectory() as d:

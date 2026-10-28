@@ -9,6 +9,7 @@ import secrets
 import shutil
 import subprocess
 import sys
+import warnings
 
 
 class CoffreError(Exception):
@@ -30,16 +31,21 @@ def trouver_7zip():
 
 def mot_de_passe(nouveau):
     try:
-        value = getpass.getpass("Mot de passe du coffre (non affiché par ce programme) : ")
-        if nouveau:
-            confirmation = getpass.getpass("Confirmer le mot de passe : ")
-            if value != confirmation: raise CoffreError("Les deux mots de passe ne correspondent pas.")
-            if len(value) < 16: raise CoffreError("Choisissez une phrase de passe d'au moins 16 caractères.")
+        with warnings.catch_warnings():
+            # Never fall back to an input mode that echoes the password.
+            warnings.simplefilter("error", getpass.GetPassWarning)
+            value = getpass.getpass("Mot de passe du coffre (non affiché par ce programme) : ")
+            if nouveau:
+                confirmation = getpass.getpass("Confirmer le mot de passe : ")
+                if value != confirmation: raise CoffreError("Les deux mots de passe ne correspondent pas.")
+                if len(value) < 16: raise CoffreError("Choisissez une phrase de passe d'au moins 16 caractères.")
         if not value or "\n" in value or "\r" in value or not value.isascii():
             raise CoffreError("Utilisez une phrase non vide composée de caractères ASCII (sans accents), pour une ouverture compatible avec 7-Zip.")
         return value
     except (EOFError, KeyboardInterrupt) as exc:
         raise CoffreError("Saisie interrompue.") from exc
+    except getpass.GetPassWarning as exc:
+        raise CoffreError("Ce terminal ne peut pas masquer la saisie. Ouvrez PowerShell ou un terminal sécurisé.") from exc
 
 
 def executer_7zip(args, password):
