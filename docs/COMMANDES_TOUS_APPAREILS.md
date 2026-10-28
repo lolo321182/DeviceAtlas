@@ -49,7 +49,7 @@ $parent = Join-Path $env:USERPROFILE 'DeviceAtlas-builds'
 New-Item -ItemType Directory -Path $parent -Force | Out-Null
 $buildRoot = Join-Path $parent ('Android-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
 New-Item -ItemType Directory -Path $buildRoot -ErrorAction Stop | Out-Null
-Copy-Item -Path . -Destination "$buildRoot\source" -Recurse
+Copy-Item -Path (Get-Location).Path -Destination "$buildRoot\source" -Recurse
 Set-Location "$buildRoot\source\mobile\android"
 py -3 .\prepare_gradle_wrapper.py
 if ($LASTEXITCODE -ne 0) { throw 'Vérification du wrapper échouée.' }
@@ -169,7 +169,7 @@ $parent = Join-Path $env:USERPROFILE 'DeviceAtlas-builds'
 New-Item -ItemType Directory -Path $parent -Force | Out-Null
 $buildRoot = Join-Path $parent ('Xbox-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
 New-Item -ItemType Directory -Path $buildRoot -ErrorAction Stop | Out-Null
-Copy-Item -Path . -Destination "$buildRoot\source" -Recurse
+Copy-Item -Path (Get-Location).Path -Destination "$buildRoot\source" -Recurse
 Set-Location "$buildRoot\source"
 msbuild .\consoles\xbox\DeviceAtlasXbox.csproj /restore /p:Configuration=Debug /p:Platform=x64 /p:GenerateAppxPackageOnBuild=true /p:AppxBundle=Never /p:AppxPackageSigningEnabled=false /p:UapAppxPackageBuildMode=SideloadOnly "/p:AppxPackageDir=$buildRoot\paquets\"
 if ($LASTEXITCODE -ne 0) { throw 'Compilation UWP Xbox échouée.' }
