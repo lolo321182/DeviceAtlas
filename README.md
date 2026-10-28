@@ -20,7 +20,7 @@
 | Installer ou démarrer sur Linux | [Guide Linux](docs/LINUX.md) |
 | Ajouter les fichiers APK, EXE ou autres | [Ajouter mes fichiers](docs/AJOUTER_FICHIERS.md) |
 | Protéger et chiffrer une copie du projet | [Protection et licence](docs/PROTECTION_ET_LICENCE.md) |
-| Construire et signer chaque version possible | [Commandes par appareil, de A à Z](docs/COMMANDES_TOUS_APPAREILS.md) |
+| Construire chaque version possible | [Commandes de construction par appareil](docs/COMMANDES_TOUS_APPAREILS.md) |
 | Préparer un paquet de distribution séparé | [Distribution et protection du code](docs/DISTRIBUTION_ET_PROTECTION.md) |
 | Résoudre une erreur | [Dépannage](docs/DEPANNAGE.md) |
 | Comprendre les données et la confidentialité | [Confidentialité](docs/CONFIDENTIALITE.md) · [Capacités détaillées](docs/ARCHITECTURE_ET_CAPACITES.md) · [Vieillissement et fiabilité](docs/VIEILLISSEMENT_ET_FIABILITE.md) |

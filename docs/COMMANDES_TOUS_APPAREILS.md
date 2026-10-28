@@ -83,58 +83,7 @@ Get-Item .\app\build\outputs\bundle\release\app-release.aab
 
 Le premier téléchargement peut prendre du temps. Le `debug` sert aux essais. Le `release` utilise R8 pour raccourcir et optimiser une partie du code natif : il ne chiffre pas les ressources ni le contenu Web. L'APK et l'AAB release sont **non signés** ; un AAB n'est pas un APK installable directement.
 
-### Créer votre clé une seule fois
-
-Dans la même fenêtre PowerShell, si vous n'avez pas déjà une clé à conserver :
-
-```powershell
-$keyDir = Join-Path $env:USERPROFILE 'DeviceAtlas-cles'
-New-Item -ItemType Directory -Path $keyDir -Force | Out-Null
-$key = Join-Path $keyDir 'deviceatlas-release.jks'
-if (Test-Path $key) { throw 'La clé existe déjà. Conservez-la et réutilisez-la ; ne la remplacez pas.' }
-& "$env:JAVA_HOME\bin\keytool.exe" -genkeypair -v -keystore $key -alias deviceatlas -keyalg RSA -keysize 3072 -validity 10000
-if ($LASTEXITCODE -ne 0) { throw 'Création de la clé échouée.' }
-```
-
-Répondez aux questions dans le terminal. Sauvegardez la clé et ses mots de passe dans un endroit sûr, hors GitHub ; ne les envoyez pas. **Pour une mise à jour Android, la continuité de signature est essentielle.** Si vous avez déjà une clé, définissez `$key` vers celle-ci et utilisez son alias réel à la place de `deviceatlas`.
-
-### Signer l'APK
-
-Toujours dans la même fenêtre, après le build. Cette commande choisit les build-tools installés les plus récents avec une version numérique :
-
-```powershell
-$key = Join-Path $env:USERPROFILE 'DeviceAtlas-cles\deviceatlas-release.jks'
-$tools = Get-ChildItem "$env:ANDROID_HOME\build-tools" -Directory | Where-Object { $_.Name -match '^\d+(\.\d+)+$' } | Sort-Object { [version]$_.Name } -Descending | Select-Object -First 1
-if (-not $tools) { throw 'Build-tools Android introuvables : installez-les dans SDK Manager.' }
-$unsigned = "$buildRoot\source\mobile\android\app\build\outputs\apk\release\app-release-unsigned.apk"
-$aligned = "$buildRoot\DeviceAtlas-aligne.apk"
-$signed = "$buildRoot\DeviceAtlas-release-signe.apk"
-if ((Test-Path $aligned) -or (Test-Path $signed)) { throw 'Un fichier de sortie existe déjà ; choisissez un nouveau dossier de build.' }
-& "$($tools.FullName)\zipalign.exe" -v -p 4 $unsigned $aligned
-if ($LASTEXITCODE -ne 0) { throw 'Alignement échoué.' }
-& "$($tools.FullName)\apksigner.bat" sign --ks $key --ks-key-alias deviceatlas --out $signed $aligned
-if ($LASTEXITCODE -ne 0) { throw 'Signature échouée.' }
-& "$($tools.FullName)\apksigner.bat" verify --verbose $signed
-if ($LASTEXITCODE -ne 0) { throw 'Vérification de signature échouée.' }
-Get-Item $signed
-```
-
-Le mot de passe est demandé localement. Ne mettez pas `pass:motdepasse` dans la commande. Une version debug déjà installée avec une autre clé peut refuser la mise à jour : ne la désinstallez pas sans avoir sauvegardé ses données ; utilisez un autre appareil de test ou vérifiez la méthode de migration.
-
-### Signer l'AAB pour une éventuelle distribution
-
-```powershell
-$aab = "$buildRoot\source\mobile\android\app\build\outputs\bundle\release\app-release.aab"
-$signedAab = "$buildRoot\DeviceAtlas-release-signe.aab"
-if (Test-Path $signedAab) { throw 'Le fichier existe déjà.' }
-& "$env:JAVA_HOME\bin\jarsigner.exe" -keystore $key -signedjar $signedAab $aab deviceatlas
-if ($LASTEXITCODE -ne 0) { throw 'Signature AAB échouée.' }
-& "$env:JAVA_HOME\bin\jarsigner.exe" -verify $signedAab
-if ($LASTEXITCODE -ne 0) { throw 'Vérification AAB échouée.' }
-Get-Item $signedAab
-```
-
-L'inscription et la publication sur Google Play ont leurs propres conditions ; vérifiez notamment les règles de clé de signature et de clé d'envoi.
+Les paquets release obtenus sont non signés. Leur préparation pour la distribution reste une étape distincte.
 
 ## iPhone / iPad
 
