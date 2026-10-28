@@ -1,6 +1,6 @@
 # macOS : démarrer DeviceAtlas
 
-La version Mac est actuellement la version bureau en Python. Elle ne constitue pas un installateur `.dmg` ou `.pkg` signé. Son collecteur est partiel et n'a pas encore été validé sur un Mac réel.
+La version Mac est la version bureau en Python. Un [exécutable de test Apple Silicon arm64](https://github.com/lolo321182/DeviceAtlas/actions/runs/40780251991) a été compilé et son démarrage vérifié sur un Mac GitHub Actions. Ce n'est pas un installateur `.dmg` ou `.pkg` de distribution et cette compilation ne produit pas de version Intel. Son collecteur est partiel et n'a pas encore été validé sur un Mac personnel.
 
 ## Prérequis
 

@@ -34,7 +34,7 @@
 | Android 8+ | Projet natif Kotlin et répertoire hors ligne ; APK debug 0.6.2 et paquets release R8 non signés compilés sur GitHub Actions. | Signature du release, installation et fonctionnement sur des téléphones et tablettes réels. |
 | iPhone et iPad, iOS/iPadOS 15+ | Projet Swift ; IPA 0.6.2 de test **non signé** compilé sur GitHub Actions. | Signature, installation et essais sur un appareil physique. L'IPA non signé n'est pas une version App Store. |
 | Linux | Application Python ; paquet Debian 0.6.2 construit sur GitHub et contenant les sources lisibles. Les anciens paquets restent conservés. | Comportement sur les distributions et matériels réels. |
-| macOS | Application Python et script de démarrage pour Mac Intel ou Apple Silicon. | Essais sur de vrais Mac ; aucun installateur signé n'est fourni. |
+| macOS | Application Python et exécutable de test Apple Silicon arm64 compilé et démarré sur GitHub. | Essais sur de vrais Mac ; aucun installateur de distribution n'est fourni. |
 | Xbox | Prototype UWP x64 non signé compilé sur GitHub : lecture limitée de la famille système et, si exposée, de la charge. | Signature, mode développeur Xbox et essai réel à vérifier. Ce n'est pas la version bureau complète. |
 | Nintendo Switch, PlayStation | Démarches officielles et limites documentées. | Pas de projet natif, SDK, paquet ni commande de compilation DeviceAtlas disponibles ici. |
 
@@ -80,6 +80,7 @@ Ouvrez l'exécution GitHub correspondante, puis téléchargez l'artefact en bas 
 - [Windows EXE natif Nuitka non signé](https://github.com/lolo321182/DeviceAtlas/actions/runs/40778994395) : modules Python compilés ; démarrage et interface locale vérifiés sur le serveur de compilation.
 - [iPhone/iPad IPA non signé](https://github.com/lolo321182/DeviceAtlas/actions/runs/40777735664)
 - [Linux DEB de test](https://github.com/lolo321182/DeviceAtlas/actions/runs/40778683147) : il contient les sources Python en clair.
+- [macOS Apple Silicon : exécutable de test](https://github.com/lolo321182/DeviceAtlas/actions/runs/40780251991) : aucune version Intel n'est fournie par cette compilation.
 - [Prototype Xbox UWP non signé](https://github.com/lolo321182/DeviceAtlas/actions/runs/40778921840) : fichier MSIX et dépendances x64 ; signature et mode développeur nécessaires avant un essai.
 
 **Compilations antérieures 0.6.1 :**
