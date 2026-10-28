@@ -1,0 +1,4 @@
+# Compilation optionnelle des modules Python, pas nécessaire pour utiliser les sources.
+Nuitka==4.3
+ordered-set
+zstandard

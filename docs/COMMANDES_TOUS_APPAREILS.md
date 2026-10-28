@@ -33,6 +33,24 @@ Get-Item "$buildRoot\dist\DeviceAtlas.exe"
 
 Testez l'EXE sur votre PC. Il n'est pas signé ; PyInstaller peut être décompressé et embarque des fichiers lisibles. Une signature de code peut permettre de vérifier l'éditeur et l'intégrité d'un fichier signé ; elle ne cache pas son contenu. La clé de signature doit rester secrète.
 
+### Autre EXE : compilation des modules Python avec Nuitka
+
+Cette méthode produit un code Python compilé en code natif, généralement moins simple à récupérer que le bundle PyInstaller. Elle ne chiffre pas les fiches, l'interface HTML/JavaScript ni les autres données, et ne rend pas l'EXE impossible à modifier. Installez Python 3.13 officiel 64 bits ainsi que Visual Studio avec les outils C++ MSVC. Depuis PowerShell à la racine :
+
+```powershell
+py -3.13 --version
+py -3.13 -m pip install -r requirements-nuitka.txt
+$parent = Join-Path $env:USERPROFILE 'DeviceAtlas-builds'
+New-Item -ItemType Directory -Path $parent -Force | Out-Null
+$buildRoot = Join-Path $parent ('Windows-Natif-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
+New-Item -ItemType Directory -Path $buildRoot -ErrorAction Stop | Out-Null
+py -3.13 -m nuitka --mode=onefile --msvc=latest --assume-yes-for-downloads --jobs=4 "--output-dir=$buildRoot" --output-filename=DeviceAtlas-natif.exe --include-package=atlas --include-data-dir=frontend=frontend --include-data-files=atlas/component_sources.json=atlas/component_sources.json DeviceAtlas.py
+if ($LASTEXITCODE -ne 0) { throw 'Compilation native échouée.' }
+Get-Item "$buildRoot\DeviceAtlas-natif.exe"
+```
+
+La première compilation peut être longue et télécharger des composants. Testez le fichier sur vos ordinateurs ; il n'est pas signé. Sur GitHub, le workflow manuel **Construire DeviceAtlas Windows en code natif** peut essayer cette même compilation sans téléverser votre clé.
+
 ## Android : APK release et AAB
 
 Il faut Android Studio avec le SDK Android et sa plateforme **API 35**, les build-tools et un **JDK 17**. Le JRE 8 ne suffit pas et Java 25 n'exécute pas Gradle 8.9. `JAVA_HOME` doit désigner votre JDK 17 : remplacez le chemin d'exemple ci-dessous par son emplacement réel. Si vous utilisez le SDK du dossier habituel, les commandes suivantes le choisissent pour ce terminal.
