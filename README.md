@@ -28,7 +28,7 @@
 |---|---|---|
 | Windows 10/11 | Application Python locale ; EXE 0.6.1 de test non signé compilé sur GitHub Actions ; intégration Defender si disponible | Démarrage et comportement sur des PC Windows réels à vérifier. |
 | Android 8+ | Projet natif Kotlin et répertoire hors ligne ; APK debug 0.6.1 compilé sur GitHub Actions. | Installation et fonctionnement sur des téléphones et tablettes réels, selon les modèles. |
-| iPhone et iPad, iOS/iPadOS 15+ | Projet Swift ; IPA 0.6 de test **non signé** compilé sur GitHub Actions. | Signature, installation et essais sur un appareil physique. L'IPA non signé n'est pas une version App Store. |
+| iPhone et iPad, iOS/iPadOS 15+ | Projet Swift ; IPA 0.6.1 de test **non signé** compilé sur GitHub Actions. | Signature, installation et essais sur un appareil physique. L'IPA non signé n'est pas une version App Store. |
 | Linux | Application Python et paquet Debian 0.6.1 de test dans `dist/`, construit en conteneur. Les anciens paquets restent conservés. | Comportement sur les distributions et matériels réels. |
 | macOS | Application Python et script de démarrage pour Mac Intel ou Apple Silicon. | Essais sur de vrais Mac ; aucun installateur signé n'est fourni. |
 
@@ -56,7 +56,7 @@ Pour la version Android, ouvrez plutôt le [guide Android](docs/ANDROID.md). Un 
 
 ## Ajouter les fichiers que vous avez compilés
 
-**Attention :** les APK, EXE et IPA déjà présents à la racine et les anciens artefacts 0.6 sont antérieurs à la licence intégrée dans les sources 0.6.1. Les nouveaux APK et EXE 0.6.1 ci-dessous et le DEB 0.6.1 dans `dist/` incluent les conditions. Vérifiez chaque fichier avant diffusion.
+**Attention :** les anciens APK et EXE présents à la racine, l'IPA conservé dans `fichiers/` et les anciens artefacts 0.6 sont antérieurs à la licence intégrée dans les sources 0.6.1. Les nouveaux APK, EXE et IPA 0.6.1 ci-dessous et le DEB 0.6.1 dans `dist/` incluent les conditions. Vérifiez chaque fichier avant diffusion.
 
 Les dossiers de [`fichiers/`](fichiers/README.md) expliquent où retrouver chaque type de fichier. Pour rendre des binaires téléchargeables, la méthode recommandée est de les ajouter à une **release GitHub** après vérification. Le [guide pas à pas](docs/AJOUTER_FICHIERS.md) explique quoi ajouter et comment conserver la visibilité privée du dépôt.
 
@@ -66,7 +66,7 @@ Ouvrez l'exécution GitHub correspondante, puis téléchargez l'artefact en bas 
 
 - [APK Android debug 0.6.1](https://github.com/lolo321182/DeviceAtlas/actions/runs/40727727090)
 - [EXE Windows non signé 0.6.1](https://github.com/lolo321182/DeviceAtlas/actions/runs/40727726802)
-- [Ancien IPA iPhone/iPad non signé 0.6](https://github.com/lolo321182/DeviceAtlas/actions/runs/40676352765) : ne contient pas les nouvelles conditions 0.6.1.
+- [IPA iPhone/iPad non signé 0.6.1](https://github.com/lolo321182/DeviceAtlas/actions/runs/40727726972) : une signature reste nécessaire avant installation.
 
 Les fichiers propres au PC de développement, les rapports, bases locales, clés et mots de passe ne doivent pas être ajoutés au dépôt. La compilation iPhone non signée ne demande pas de compte Apple à GitHub.
 

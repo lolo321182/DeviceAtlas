@@ -2,7 +2,7 @@
 
 Le code et les guides sont déjà organisés. Les fichiers compilés sur votre propre ordinateur — par exemple votre `app-debug.apk` ou votre `DeviceAtlas.exe` — ne sont pas automatiquement récupérés depuis votre PC. Vous pouvez les ajouter quand vous les avez vérifiés.
 
-Les anciens binaires présents à la racine et les artefacts 0.6 ne contiennent pas les nouvelles conditions 0.6.1. Les nouveaux artefacts Android et Windows ci-dessous ont été construits avec ces conditions ; vérifiez-les avant diffusion. Le brouillon de release 0.6.0 est antérieur : créez ou préparez une release distincte pour 0.6.1. Les fonctions de vieillissement et de fiabilité nécessitent une nouvelle compilation depuis les sources actuelles. Conservez les anciens fichiers et donnez aux nouveaux des noms ou versions distincts.
+Les anciens binaires présents à la racine et les artefacts 0.6 ne contiennent pas les nouvelles conditions 0.6.1. Les nouveaux artefacts Android, Windows et iPhone ci-dessous ont été construits avec ces conditions ; vérifiez-les avant diffusion. Le brouillon de release 0.6.0 est antérieur : créez ou préparez une release distincte pour 0.6.1. Les fonctions de vieillissement et de fiabilité nécessitent une nouvelle compilation depuis les sources actuelles. Conservez les anciens fichiers et donnez aux nouveaux des noms ou versions distincts.
 
 ## Quels fichiers utiliser ?
 
@@ -10,7 +10,7 @@ Les anciens binaires présents à la racine et les artefacts 0.6 ne contiennent 
 |---|---|---|---|
 | Android | `app-debug.apk` | Artefact du [build GitHub 0.6.1](https://github.com/lolo321182/DeviceAtlas/actions/runs/40727727090) ou `mobile/android/app/build/outputs/apk/debug/` après un build local réussi | APK de test ; pas un AAB de publication Play Store. |
 | Windows | `DeviceAtlas.exe` | Artefact du [build GitHub 0.6.1](https://github.com/lolo321182/DeviceAtlas/actions/runs/40727726802) ou `dist/` après construction locale réussie | Testez-le ; l'EXE généré par le script n'est pas signé. |
-| iPhone/iPad | `DeviceAtlas-iPhone-non-signe.ipa` | Ancien [build GitHub 0.6](https://github.com/lolo321182/DeviceAtlas/actions/runs/40676352765) ; recompilez la source 0.6.1 pour inclure les conditions | Nécessite une signature compatible avant installation. |
+| iPhone/iPad | `DeviceAtlas-iPhone-non-signe.ipa` | Artefact du [build GitHub 0.6.1](https://github.com/lolo321182/DeviceAtlas/actions/runs/40727726972) ; l'IPA dans `fichiers/` est antérieur | Nécessite une signature compatible avant installation. |
 | Debian/Ubuntu | `DeviceAtlas_0.6.1_all.deb` | `dist/` dans le projet | Paquet de test ; installation à valider sur la distribution cible. |
 | macOS | Aucun installateur fourni | Sources et script `.command` | Ne pas étiqueter un script source comme installateur signé. |
 
