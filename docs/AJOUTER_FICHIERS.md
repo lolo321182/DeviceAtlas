@@ -8,9 +8,9 @@ Les fichiers binaires déjà présents peuvent correspondre à une version anté
 
 | Plateforme | Fichier attendu | Où le trouver | Précision |
 |---|---|---|---|
-| Android | `app-debug.apk` | `mobile/android/app/build/outputs/apk/debug/` après `BUILD SUCCESSFUL` | APK de test ; pas un AAB de publication Play Store. |
-| Windows | `DeviceAtlas.exe` | `dist/` après construction réussie de l'EXE | Testez-le ; l'EXE généré par le script n'est pas signé. |
-| iPhone/iPad | `DeviceAtlas-iPhone-non-signe.ipa` | `fichiers/iPhone-iPad/` ou artefact d'une compilation iOS réussie | Nécessite une signature compatible avant installation. |
+| Android | `app-debug.apk` | Artefact du [build GitHub 0.6](https://github.com/lolo321182/DeviceAtlas/actions/runs/40676305158) ou `mobile/android/app/build/outputs/apk/debug/` après un build local réussi | APK de test ; pas un AAB de publication Play Store. |
+| Windows | `DeviceAtlas.exe` | Artefact du [build GitHub 0.6](https://github.com/lolo321182/DeviceAtlas/actions/runs/40676403040) ou `dist/` après construction locale réussie | Testez-le ; l'EXE généré par le script n'est pas signé. |
+| iPhone/iPad | `DeviceAtlas-iPhone-non-signe.ipa` | Artefact du [build GitHub 0.6](https://github.com/lolo321182/DeviceAtlas/actions/runs/40676352765) ; l'IPA dans `fichiers/` est plus ancien | Nécessite une signature compatible avant installation. |
 | Debian/Ubuntu | `DeviceAtlas_0.6_all.deb` | `dist/` dans le projet | Paquet de test ; installation à valider sur la distribution cible. |
 | macOS | Aucun installateur fourni | Sources et script `.command` | Ne pas étiqueter un script source comme installateur signé. |
 

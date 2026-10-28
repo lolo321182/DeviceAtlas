@@ -6,7 +6,7 @@
 - Un ordinateur avec Android Studio, le SDK Android comprenant la **plateforme API 35**, un JDK 17 compatible, Python 3.10+ et une connexion pour le premier build.
 - Le projet est dans `mobile/android`. L'interface et le répertoire communs se trouvent dans `mobile/shared`.
 
-Un APK debug a été compilé sur Windows avec Gradle. Aucune installation ni validation physique n'est confirmée ici. Le fichier debug est destiné aux essais et n'est pas un paquet de publication Play Store.
+Un APK debug 0.6 a été compilé sur [GitHub Actions](https://github.com/lolo321182/DeviceAtlas/actions/runs/40676305158) ; un APK antérieur avait aussi été compilé sur Windows avec Gradle. Aucune installation ni validation physique n'est confirmée ici. Le fichier debug est destiné aux essais et n'est pas un paquet de publication Play Store.
 
 ## Vérifier Java et le SDK
 
@@ -47,7 +47,7 @@ Sur macOS/Linux, utilisez `python3 prepare_gradle_wrapper.py` puis `./gradlew as
 
 ## Ce qui est réellement lu
 
-L'application peut afficher le modèle déclaré, la version d'Android, la charge, l'état et la température de batterie si communiqués, la mémoire et l'espace associés à l'application. Une charge de 80 % n'est pas une santé de batterie de 80 %. Les valeurs absentes restent indisponibles. La lecture n'est pas un antivirus et ne parcourt pas les fichiers personnels.
+L'application peut afficher le modèle déclaré, la version d'Android, la charge, l'état et la température de batterie si communiqués, les cycles sur Android API 34+ s'ils sont transmis, la mémoire et l'espace associés à l'application. Une charge de 80 % n'est pas une santé de batterie de 80 %. Les valeurs absentes restent indisponibles. La lecture n'est pas un antivirus et ne parcourt pas les fichiers personnels.
 
 Voir [Dépannage](DEPANNAGE.md) pour `java not recognized`, les erreurs SDK, un ancien lien Gradle 404 et les différences entre JRE et JDK.
 

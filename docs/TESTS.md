@@ -23,10 +23,10 @@ Les tests JavaScript utilisent un DOM **simulé** : ils contrôlent la recherche
 
 - 56 tests Python ont été exécutés dans l’environnement Linux de préparation. Ils couvrent les unités, valeurs absentes, périodes de batterie, seuils, cohérence des tendances et limites ; les collecteurs et actions Windows sont simulés lorsque nécessaire.
 - Les interfaces de réparation, mobile et des scénarios ont été exercées en simulation, y compris l'historique mobile facultatif.
-- Un APK Android debug a été compilé sur Windows ; son installation et son comportement sur matériel réel n'ont pas été confirmés.
-- Un IPA iPhone/iPad non signé a été compilé sur un Mac GitHub Actions ; la signature et les essais physiques ne sont pas confirmés.
+- Le commit `d8cbac9` a réussi [les tests sur GitHub Actions](https://github.com/lolo321182/DeviceAtlas/actions/runs/40676244744), puis les compilations [Android debug](https://github.com/lolo321182/DeviceAtlas/actions/runs/40676305158), [Windows non signée](https://github.com/lolo321182/DeviceAtlas/actions/runs/40676403040) et [iPhone/iPad non signée](https://github.com/lolo321182/DeviceAtlas/actions/runs/40676352765). Les archives ont été téléchargées et leurs empreintes vérifiées ; la présence de la nouvelle interface dans l'APK et l'IPA a été contrôlée.
+- L'installation, la signature de l'IPA et les essais physiques n'ont pas été confirmés.
 - Les paquets Debian 0.5 et 0.6 ont été construits et extraits dans un conteneur. Le serveur local du code 0.6 a répondu à une analyse réelle dans ce conteneur.
-- L'EXE Windows, le collecteur macOS et les lecteurs matériels doivent encore être validés sur des machines réelles.
+- Le démarrage de l'EXE Windows, le collecteur macOS et les lecteurs matériels doivent encore être validés sur des machines réelles.
 
 Ces résultats décrivent l'état connu au moment de la préparation du dépôt. Relancez les vérifications après modification. Ils ne constituent pas une certification sécurité ni une garantie de fonctionnement universel.
 

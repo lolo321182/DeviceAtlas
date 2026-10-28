@@ -2,7 +2,7 @@
 
 ## État actuel
 
-Le projet Swift est dans `mobile/ios` et utilise l'interface et les fiches de `mobile/shared`. Il cible iOS/iPadOS 15 ou plus récent. Une compilation sur Mac GitHub Actions a produit un IPA de test **non signé** ; aucune installation sur appareil physique n'a encore été confirmée.
+Le projet Swift est dans `mobile/ios` et utilise l'interface et les fiches de `mobile/shared`. Il cible iOS/iPadOS 15 ou plus récent. Une [compilation 0.6 sur Mac GitHub Actions](https://github.com/lolo321182/DeviceAtlas/actions/runs/40676352765) a produit un IPA de test **non signé** ; aucune installation sur appareil physique n'a encore été confirmée.
 
 Un fichier non signé ne s'installe pas directement comme un APK. La signature, la disponibilité d'un appareil et la méthode de distribution choisie sont des étapes distinctes. L'IPA non signé n'est pas une version App Store ou TestFlight.
 
