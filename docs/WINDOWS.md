@@ -9,6 +9,8 @@
 
 La version bureau a des tests automatisés sous Linux et des tests Windows simulés. Un EXE 0.6.1 non signé incluant les conditions a été compilé sur [GitHub Actions](https://github.com/lolo321182/DeviceAtlas/actions/runs/40727726802). Son démarrage et son comportement doivent encore être vérifiés sur des PC Windows réels.
 
+Un [EXE 0.6.2 non signé](https://github.com/lolo321182/DeviceAtlas/actions/runs/40777735577) a aussi été compilé avec le diagnostic approfondi ; son comportement reste à vérifier sur un PC réel.
+
 ## Lancer les sources
 
 1. Installez [Python pour Windows](https://www.python.org/downloads/windows/) en conservant le lanceur `py`.

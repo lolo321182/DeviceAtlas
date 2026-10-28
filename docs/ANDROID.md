@@ -8,6 +8,8 @@
 
 Un APK debug 0.6.1 incluant les conditions a été compilé sur [GitHub Actions](https://github.com/lolo321182/DeviceAtlas/actions/runs/40727727090) ; un APK antérieur avait aussi été compilé sur Windows avec Gradle. Aucune installation ni validation physique n'est confirmée ici. Le fichier debug est destiné aux essais et n'est pas un paquet de publication Play Store.
 
+La [compilation 0.6.2](https://github.com/lolo321182/DeviceAtlas/actions/runs/40777735730) propose un APK debug et des paquets release R8 **non signés**. Les noms des méthodes de liaison avec l'interface ont été vérifiés dans l'APK ; le fonctionnement doit encore être essayé sur un téléphone.
+
 ## Vérifier Java et le SDK
 
 Le projet utilise Gradle 8.9 et le plugin Android 8.7.3. Utilisez JDK 17 ; Java 25, même s'il est plus récent, ne peut pas exécuter Gradle 8.9. Dans un terminal, `JAVA_HOME` sélectionne le JDK utilisé par Gradle. Pour un build dans Android Studio, choisissez le JDK de Gradle dans ses réglages.

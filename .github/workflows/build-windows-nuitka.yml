@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'requirements-nuitka.txt'
+      - '.github/workflows/build-windows-nuitka.yml'
 
 permissions:
   contents: read
@@ -34,10 +34,16 @@ jobs:
             $started = $false
             for ($n = 0; $n -lt 45; $n++) {
               Start-Sleep -Seconds 1
-              if ((Test-Path $out) -and ((Get-Content $out -Raw) -match 'DeviceAtlas est prêt')) { $started = $true; break }
+              if ((Test-Path $out) -and ((Get-Content $out -Raw) -match 'DeviceAtlas est pr')) { $started = $true; break }
               if ($proc.HasExited) { break }
             }
-            if (-not $started) { if (Test-Path $err) { Get-Content $err }; throw 'Le programme compilé ne démarre pas correctement.' }
+            if (-not $started) { if (Test-Path $out) { Get-Content $out }; if (Test-Path $err) { Get-Content $err }; throw 'Le programme compilé ne démarre pas correctement.' }
+            $children = @(Get-CimInstance Win32_Process -Filter "ParentProcessId = $($proc.Id)" | ForEach-Object { [int]$_.ProcessId })
+            $pids = @([int]$proc.Id) + $children
+            $listener = Get-NetTCPConnection -State Listen -LocalAddress 127.0.0.1 | Where-Object { $_.OwningProcess -in $pids } | Select-Object -First 1
+            if (-not $listener) { throw 'Serveur local introuvable.' }
+            $page = Invoke-WebRequest -Uri "http://127.0.0.1:$($listener.LocalPort)/" -UseBasicParsing -TimeoutSec 5
+            if ($page.Content -notmatch 'Diagnostic matériel approfondi Windows') { throw 'Interface attendue absente de l’exécutable.' }
           } finally { if (-not $proc.HasExited) { Stop-Process -Id $proc.Id -Force } }
       - name: Mettre l'EXE non signé à disposition
         uses: actions/upload-artifact@v6
