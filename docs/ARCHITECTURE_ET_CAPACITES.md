@@ -11,7 +11,9 @@ DeviceAtlas.py                lancement local et ouverture du navigateur
 atlas/model.py                modèle de rapport, limites et règles explicables
 atlas/collectors.py           collecteurs Windows, Linux et macOS
 atlas/battery_probe.py        sources Windows complémentaires et rapport temporaire
-atlas/projection.py           projection indicative de batterie à partir de l'historique
+atlas/projection.py           projection indicative et indice qualitatif de batterie
+atlas/lifetime.py             observations séparées et limites
+atlas/component_sources.json  références locales, sans valeurs inventées
 atlas/assistant.py            ancien module conservé mais non chargé ni exposé
 catalogue/build_catalog.py    données du répertoire de réparation hors ligne
 frontend/repair_catalog.js    catalogue généré, inclus dans l'application
@@ -48,7 +50,9 @@ Sur ordinateur, Python standard et SQLite permettent le lancement sans dépendan
 | Espace disque | Volume système | Volume racine | Volume racine | Volume et espace disponibles à l'application | Volume et espace libre associés à l'application |
 | SMART / NVMe | smartctl déjà installé et autorisé | smartctl déjà installé et autorisé | smartctl déjà installé et autorisé | Non implémenté | Non implémenté |
 | Durée de vie appareil / score global | Non évalué | Non évalué | Non évalué | Non évalué | Non évalué |
-| Projection de batterie | Possible avec historique comparable suffisant | Possible si les champs requis sont disponibles | Données de capacité non implémentées | Non implémenté | Non implémenté |
+| Projection de batterie | Possible si historique comparable, continuité confirmée et conditions strictes | Idem si les champs requis sont disponibles | Données de capacité non implémentées | Non disponible : capacités nécessaires inaccessibles | Non disponible : capacités nécessaires inaccessibles |
+| Historique local facultatif | SQLite, désactivé par défaut | Idem | Idem | Préférences locales, désactivé par défaut | Préférences locales, désactivé par défaut |
+| Cycles de batterie | Si exposés par WMI ou powercfg | Si exposés par power_supply | Non implémentés | API 34+ si transmis | Non fournis par les API utilisées |
 
 Une ligne indique uniquement ce que le code essaie de lire, pas une promesse que tout matériel expose ces valeurs. Sur Windows, les champs CIM peuvent être vides. Les sources mobiles respectent les API disponibles sans contournement; aucune lecture native mobile n'a encore été validée sur un appareil réel.
 

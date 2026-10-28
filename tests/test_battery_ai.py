@@ -20,9 +20,13 @@ def battery_report(day, health, design=50000, source="Test battery"):
     report=create_report()
     report["scanned_at"]=day.isoformat()+"T12:00:00Z"
     s=section("battery","Batterie","")
+    s["tracking_single_battery"]=True
     s["metrics"]=[metric("health_pct","Capacité",health,"%","Calculé",source),
+                  metric("full_capacity","Pleine charge",design*health/100,"mWh","Déclaré",source),
                   metric("design_capacity","Conception",design,"mWh","Déclaré",source)]
     report["sections"].append(s)
+    report["battery_tracking_period"]="test-period"
+    report["battery_continuity_confirmed"]=True
     return report
 
 
@@ -94,6 +98,50 @@ class BatteryProjectionTests(unittest.TestCase):
         self.assertEqual(project_battery(rows[-1],rows[:-1],True)["status"],"indisponible")
         flat=[battery_report(first+timedelta(days=i*30),95) for i in range(5)]
         self.assertEqual(project_battery(flat[-1],flat[:-1],True)["status"],"indisponible")
+
+    def test_replaced_battery_period_and_unequal_units(self):
+        first=date(2025,1,1)
+        rows=[battery_report(first+timedelta(days=i*30),99-i*2) for i in range(5)]
+        rows[-1]["battery_tracking_period"]="new-period"
+        self.assertEqual(project_battery(rows[-1],rows[:-1],True)["status"],"indisponible")
+        rows[-1]["battery_tracking_period"]="test-period"
+        rows[-1]["sections"][0]["metrics"][1]["unit"]="µAh"
+        self.assertEqual(project_battery(rows[-1],rows[:-1],True)["status"],"indisponible")
+
+    def test_short_span_irregular_and_threshold(self):
+        first=date(2025,1,1)
+        short=[battery_report(first+timedelta(days=i*10),99-i) for i in range(5)]
+        self.assertEqual(project_battery(short[-1],short[:-1],True)["status"],"indisponible")
+        jagged=[battery_report(first+timedelta(days=i*30),v) for i,v in enumerate([99,88,98,87,96])]
+        self.assertEqual(project_battery(jagged[-1],jagged[:-1],True)["status"],"indisponible")
+        threshold=battery_report(first,79)
+        p=project_battery(threshold,[],False)
+        self.assertEqual(p["status"],"seuil_atteint")
+        self.assertIsNone(p["projected_date"])
+        self.assertIn("pas",p["message"])
+
+    def test_single_battery_and_qualitative_confidence(self):
+        first=date(2025,1,1)
+        rows=[battery_report(first+timedelta(days=i*30),99-i) for i in range(5)]
+        p=project_battery(rows[-1],rows[:-1],True)
+        self.assertEqual(p["confidence"]["level"],"low")
+        self.assertIn("probabilité",p["confidence"]["reason"])
+        rows[-1]["sections"][0]["tracking_single_battery"]=False
+        self.assertEqual(project_battery(rows[-1],rows[:-1],True)["status"],"indisponible")
+
+    def test_automatic_history_retention_does_not_delete_old_scans(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store=HistoryStore(Path(tmp)/"history.sqlite3")
+            store.set_enabled(True)
+            report=battery_report(date(2025,1,1),95)
+            for _ in range(501): store.save(report)
+            import sqlite3
+            with sqlite3.connect(store.path) as db:
+                self.assertEqual(db.execute("SELECT COUNT(*) FROM scans").fetchone()[0],501)
+            old=store.battery_period();new=store.battery_period(reset=True)
+            self.assertNotEqual(old,new)
+            with sqlite3.connect(store.path) as db:
+                self.assertEqual(db.execute("SELECT COUNT(*) FROM scans").fetchone()[0],501)
 
 
 class AssistantTests(unittest.TestCase):

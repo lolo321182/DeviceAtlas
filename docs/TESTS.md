@@ -13,17 +13,19 @@ Sur Windows, `py -3 -m unittest discover -s tests -v` utilise le lanceur Python.
 ```bash
 node tests/test_repair_ui.cjs
 node tests/test_mobile_ui.cjs
+node tests/test_lifetime_ui.cjs
+node tests/test_desktop_lifetime_ui.cjs
 ```
 
 Les tests JavaScript utilisent un DOM **simulé** : ils contrôlent la recherche, les filtres, les réponses et les ponts mobiles simulés, pas l'affichage sur chaque navigateur ou appareil.
 
 ## Validation observée
 
-- 45 tests Python ont été exécutés dans l'environnement Linux de préparation, avec des sources système et des actions Windows simulées lorsque nécessaire.
-- Les interfaces de réparation et mobile ont été exercées en simulation.
+- 56 tests Python ont été exécutés dans l’environnement Linux de préparation. Ils couvrent les unités, valeurs absentes, périodes de batterie, seuils, cohérence des tendances et limites ; les collecteurs et actions Windows sont simulés lorsque nécessaire.
+- Les interfaces de réparation, mobile et des scénarios ont été exercées en simulation, y compris l'historique mobile facultatif.
 - Un APK Android debug a été compilé sur Windows ; son installation et son comportement sur matériel réel n'ont pas été confirmés.
 - Un IPA iPhone/iPad non signé a été compilé sur un Mac GitHub Actions ; la signature et les essais physiques ne sont pas confirmés.
-- Le paquet Debian a été construit, extrait et son serveur local a répondu dans un conteneur.
+- Les paquets Debian 0.5 et 0.6 ont été construits et extraits dans un conteneur. Le serveur local du code 0.6 a répondu à une analyse réelle dans ce conteneur.
 - L'EXE Windows, le collecteur macOS et les lecteurs matériels doivent encore être validés sur des machines réelles.
 
 Ces résultats décrivent l'état connu au moment de la préparation du dépôt. Relancez les vérifications après modification. Ils ne constituent pas une certification sécurité ni une garantie de fonctionnement universel.

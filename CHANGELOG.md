@@ -2,6 +2,14 @@
 
 Les versions ci-dessous décrivent le développement observé, pas des versions commerciales validées.
 
+## 0.6 — vieillissement et fiabilité
+
+- Observations séparées pour batterie, stockage, matériel et logiciel ; aucune durée globale de panne inventée.
+- Projection de capacité à 80 % conditionnée à des relevés comparables et à la continuité déclarée de la batterie, avec indice qualitatif coloré et méthode documentée.
+- Historique facultatif sur mobile ; période de batterie sur ordinateur sans suppression automatique des anciens rapports.
+- Dates et scénarios économiques ou théoriques saisis par l'utilisateur, séparés des mesures réelles.
+- Anciennes applications et anciens paquets conservés ; une nouvelle compilation est nécessaire pour inclure ces changements.
+
 ## 0.5.2 — préparation multiplateforme
 
 - Ajout de la compilation iPhone/iPad non signée sur Mac hébergé et d'un guide depuis Windows.

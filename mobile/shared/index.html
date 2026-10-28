@@ -7,6 +7,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>DeviceAtlas mobile</title>
   <link rel="stylesheet" href="style.css">
+  <script defer src="lifetime.js"></script>
   <script defer src="app.js"></script>
   <script defer src="repair_catalog.js"></script>
   <script defer src="repair.js"></script>
@@ -27,7 +28,20 @@
     <div class="panel status" id="diagnostic-status" role="status">Aucune lecture pour le moment.</div>
     <div id="metrics" class="metrics" aria-live="polite"></div>
     <div id="report-actions" class="hidden"><button class="button secondary full" type="button" id="share-report">Partager le rapport texte</button><p class="muted">Le partage s'ouvre uniquement quand vous le demandez. Vérifiez le destinataire et le contenu avant l'envoi.</p></div>
-    <div class="panel insight"><div class="symbol">?</div><div><strong>Durée de vie : non déterminable</strong><p>Le niveau de charge ne révèle pas l'usure de la batterie. Aucune date de panne n'est inventée.</p></div></div>
+    <section class="panel aging-panel"><h2>Historique local facultatif</h2><p>Conserve les futurs relevés uniquement sur cet appareil, dans le stockage de l'application. Non chiffré par DeviceAtlas ; les sauvegardes du système dépendent de vos réglages. L'historique de charge ne permet pas de calculer la santé de la batterie.</p><label><input type="checkbox" id="mobile-history-toggle"> Enregistrer les prochains relevés</label><p id="mobile-history-status" aria-live="polite">Désactivé ou non disponible.</p><div id="mobile-history-list"></div><button class="button secondary" id="mobile-history-clear" type="button">Effacer mon historique</button></section>
+    <div class="panel insight"><div class="symbol">?</div><div><strong>Durée de vie : non déterminable <span class="confidence-badge confidence-unavailable">Fiabilité indisponible</span></strong><p>Le niveau de charge ne révèle pas l'usure de la batterie. Les capacités nécessaires à une projection ne sont pas accessibles par les API utilisées.</p></div></div>
+    <section class="panel aging-panel" aria-labelledby="life-title">
+  <p class="micro">VIEILLISSEMENT · DONNÉES LOCALES</p><h2 id="life-title">Comprendre la durée de vie</h2>
+  <p class="life-warning">Aucune date de panne ne peut être garantie. Les résultats dépendent des données accessibles et des limites de chaque appareil.</p>
+  <div id="life-overview" class="life-overview" aria-live="polite"><p>Lancez une analyse pour afficher les mesures et leurs limites.</p></div>
+  <details class="life-details"><summary>Ajouter une date ou explorer mes hypothèses</summary>
+    <p>Facultatif : ces informations sont fournies par vous, pas mesurées par l'appareil. Elles restent dans la session et sont incluses dans un rapport exporté après calcul.</p>
+    <div class="life-fields"><label>Date approximative<input id="life-date" type="date"></label><label>Type de date<select id="life-date-type"><option value="">Choisir le type</option><option value="fabrication">Fabrication</option><option value="achat">Achat</option><option value="activation">Activation</option><option value="premiere_utilisation">Première utilisation</option></select></label></div>
+    <h3>Scénario théorique — aucune valeur préremplie</h3><p>Choisissez vous-même l'âge et la fourchette supposée. Le résultat est une soustraction, pas une prédiction.</p>
+    <div class="life-fields"><label>Âge supposé (ans)<input id="life-age" type="number" min="0" max="200" step="0.1"></label><label>Durée minimale supposée (ans)<input id="life-min" type="number" min="0" max="200" step="0.1"></label><label>Durée maximale supposée (ans)<input id="life-max" type="number" min="0" max="200" step="0.1"></label></div>
+    <h3>Comparer deux devis</h3><p>Saisissez les deux montants dans la même devise si vous les connaissez.</p><div class="life-fields"><label>Réparation<input id="life-repair-cost" type="number" min="0" step="0.01"></label><label>Remplacement<input id="life-replace-cost" type="number" min="0" step="0.01"></label></div>
+    <button id="life-apply" type="button" class="button secondary">Calculer mes hypothèses</button><p id="life-user-result" aria-live="polite">Aucune hypothèse saisie.</p>
+  </details></section>
   </section>
   <section class="page" id="page-repair" role="tabpanel">
     <p class="micro">RÉPERTOIRE HORS LIGNE</p><h1>Un problème ?<br><em>Une piste adaptée.</em></h1>
@@ -44,7 +58,7 @@
     <div class="panel block"><h2>Ce qui n'est pas analysé</h2><p>Les fichiers personnels, virus, l'usure interne des composants et la date de panne ne sont pas analysés. Les capacités de batterie non fournies sont indiquées comme indisponibles.</p></div>
     <div class="panel block"><h2>Vos données restent sur l'appareil</h2><p>L'application ne demande aucun compte et ne transmet pas vos lectures. Le partage du rapport et l'ouverture d'une source externe ont lieu seulement à votre demande.</p></div>
   </section>
-  <footer>DEVICEATLAS 0.5 · Des données, pas des suppositions.</footer>
+  <footer>DEVICEATLAS 0.6 · Des données, pas des suppositions.</footer>
 </main>
 </body>
 </html>

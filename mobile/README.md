@@ -1,4 +1,4 @@
-# DeviceAtlas mobile — version source 0.5
+# DeviceAtlas mobile — version source 0.6
 
 Deux applications natives distinctes utilisent une interface et un répertoire communs :
 
@@ -16,7 +16,7 @@ Les lectures commencent seulement quand l'utilisateur appuie sur « Analyser mon
 
 Android lit aussi l'état qualitatif et la température de batterie via `BatteryManager` si ces données sont présentes. Un état « bon » est une déclaration du système, pas un pourcentage d'usure. iOS expose ici le niveau et l'état de charge via `UIDevice`; le projet n'a pas accès à la température ni à la capacité maximale de batterie par les API utilisées. L'indisponibilité, la date de fabrication, la santé physique et la date de panne sont indiquées sans invention.
 
-La lecture n'est pas un antivirus, ne parcourt pas les fichiers personnels et ne vérifie pas l'écran, les capteurs ou l'intégrité du matériel. L'application ne possède ni historique, ni analyse Defender, ni les rapports complets de la version PC. Le partage de rapport ouvre le menu du système uniquement sur demande; le contenu reste sous le contrôle de l'utilisateur.
+La lecture n'est pas un antivirus, ne parcourt pas les fichiers personnels et ne vérifie pas l'écran, les capteurs ou l'intégrité du matériel. L'application dispose d'un historique local facultatif désactivé par défaut, mais ne possède ni analyse Defender ni les rapports complets de la version PC. Les API utilisées ne donnent pas de capacité maximale exploitable pour calculer une tendance de batterie. Le partage de rapport ouvre le menu du système uniquement sur demande; le contenu reste sous le contrôle de l'utilisateur.
 
 Le répertoire est inclus dans l'application. Les liens officiels s'ouvrent dans le navigateur externe seulement sur clic. Android utilise `WebViewAssetLoader` pour le contenu local, refuse les autres requêtes de la WebView, n'accorde aucun accès aux fichiers locaux ou au réseau et ne déclare aucune permission Internet. iOS charge seulement le dossier de ressources de l'application; la navigation vers les sites officiels autorisés est confiée au navigateur système.
 

@@ -12,7 +12,7 @@ Sur Windows, Microsoft Defender peut utiliser ses propres fonctions cloud et tra
 
 ## Téléphone et tablette
 
-Les projets mobiles chargent leurs fichiers d'interface localement. La lecture est déclenchée par l'utilisateur et utilise les API accessibles du système. Les applications ne parcourent pas les fichiers personnels et n'effectuent pas d'analyse antivirus. L'historique bureau n'est pas implémenté sur mobile.
+Les projets mobiles chargent leurs fichiers d'interface localement. La lecture est déclenchée par l'utilisateur et utilise les API accessibles du système. Les applications ne parcourent pas les fichiers personnels et n'effectuent pas d'analyse antivirus. Un historique mobile distinct est facultatif, désactivé par défaut et stocké dans les préférences de l'application ; il n'est pas chiffré par DeviceAtlas. Les sauvegardes du système peuvent le conserver selon vos réglages. Sur toutes les plateformes, les anciens relevés ne sont pas supprimés automatiquement. La période de batterie sur bureau utilise un identifiant local aléatoire, pas un numéro de série.
 
 Le partage d'un rapport ouvre le menu du système à la demande : une transmission peut avoir lieu si l'utilisateur choisit ensuite un destinataire ou une application. Les liens de fabricant s'ouvrent à la demande dans un navigateur externe.
 

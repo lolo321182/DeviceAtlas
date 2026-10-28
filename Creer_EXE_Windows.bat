@@ -16,7 +16,7 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-py -3 -m PyInstaller --onefile --console --name DeviceAtlas --add-data "frontend:frontend" DeviceAtlas.py
+py -3 -m PyInstaller --onefile --console --name DeviceAtlas --add-data "frontend:frontend" --add-data "atlas/component_sources.json:atlas" DeviceAtlas.py
 if errorlevel 1 (
   echo La compilation a echoue. Consultez les messages ci-dessus.
   pause

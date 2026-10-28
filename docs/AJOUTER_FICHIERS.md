@@ -2,6 +2,8 @@
 
 Le code et les guides sont déjà organisés. Les fichiers compilés sur votre propre ordinateur — par exemple votre `app-debug.apk` ou votre `DeviceAtlas.exe` — ne sont pas automatiquement récupérés depuis votre PC. Vous pouvez les ajouter quand vous les avez vérifiés.
 
+Les fichiers binaires déjà présents peuvent correspondre à une version antérieure. Les fonctions de vieillissement et de fiabilité nécessitent une nouvelle compilation depuis les sources actuelles. Conservez les anciens fichiers et donnez aux nouveaux des noms ou versions distincts.
+
 ## Quels fichiers utiliser ?
 
 | Plateforme | Fichier attendu | Où le trouver | Précision |
@@ -9,7 +11,7 @@ Le code et les guides sont déjà organisés. Les fichiers compilés sur votre p
 | Android | `app-debug.apk` | `mobile/android/app/build/outputs/apk/debug/` après `BUILD SUCCESSFUL` | APK de test ; pas un AAB de publication Play Store. |
 | Windows | `DeviceAtlas.exe` | `dist/` après construction réussie de l'EXE | Testez-le ; l'EXE généré par le script n'est pas signé. |
 | iPhone/iPad | `DeviceAtlas-iPhone-non-signe.ipa` | `fichiers/iPhone-iPad/` ou artefact d'une compilation iOS réussie | Nécessite une signature compatible avant installation. |
-| Debian/Ubuntu | `DeviceAtlas_0.5_all.deb` | `dist/` dans le projet | Paquet de test ; installation à valider sur la distribution cible. |
+| Debian/Ubuntu | `DeviceAtlas_0.6_all.deb` | `dist/` dans le projet | Paquet de test ; installation à valider sur la distribution cible. |
 | macOS | Aucun installateur fourni | Sources et script `.command` | Ne pas étiqueter un script source comme installateur signé. |
 
 Les dossiers [`fichiers/`](../fichiers/README.md) expliquent chaque emplacement. Pour conserver des fichiers binaires dans Git, les ajouts via navigateur sont limités à 25 MiB par fichier ; une **release** est généralement plus adaptée aux fichiers à télécharger.

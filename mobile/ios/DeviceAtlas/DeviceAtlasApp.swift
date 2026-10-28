@@ -61,12 +61,43 @@ struct AtlasView: UIViewRepresentable {
                   let body = message.body as? [String: Any], let action = body["action"] as? String else { return }
             if action == "snapshot" {
                 let report = makeSnapshot()
+                saveSnapshotIfEnabled(report)
                 guard let data = try? JSONSerialization.data(withJSONObject: report), let json = String(data: data, encoding: .utf8) else { return }
                 webView?.evaluateJavaScript("window.deviceAtlasReceive(\(json));", completionHandler: nil)
+            } else if action == "history_state" {
+                sendHistory()
+            } else if action == "history_enable", let enabled = body["enabled"] as? Bool {
+                UserDefaults.standard.set(enabled, forKey: "deviceatlas.history.enabled")
+                sendHistory()
+            } else if action == "history_clear" {
+                UserDefaults.standard.removeObject(forKey: "deviceatlas.history.reports")
+                sendHistory()
             } else if action == "share", let report = body["report"] as? String, report.utf8.count <= 50000,
                       let data = report.data(using: .utf8), (try? JSONSerialization.jsonObject(with: data)) != nil {
                 share(report)
             }
+        }
+
+        private func saveSnapshotIfEnabled(_ report: [String: Any]) {
+            let defaults = UserDefaults.standard
+            guard defaults.bool(forKey: "deviceatlas.history.enabled"),
+                  let data = try? JSONSerialization.data(withJSONObject: report),
+                  let text = String(data: data, encoding: .utf8) else { return }
+            var reports = defaults.stringArray(forKey: "deviceatlas.history.reports") ?? []
+            reports.append(text)
+            defaults.set(reports, forKey: "deviceatlas.history.reports")
+        }
+
+        private func sendHistory() {
+            let defaults = UserDefaults.standard
+            let reports = defaults.stringArray(forKey: "deviceatlas.history.reports") ?? []
+            let visible: [[String: Any]] = reports.suffix(50).compactMap { text in
+                guard let data = text.data(using: .utf8), let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return nil }
+                return object
+            }
+            let response: [String: Any] = ["enabled": defaults.bool(forKey: "deviceatlas.history.enabled"), "count": reports.count, "reports": visible]
+            guard let data = try? JSONSerialization.data(withJSONObject: response), let json = String(data: data, encoding: .utf8) else { return }
+            webView?.evaluateJavaScript("window.deviceAtlasHistoryReceive(\(json));", completionHandler: nil)
         }
 
         private func share(_ report: String) {
@@ -113,7 +144,7 @@ struct AtlasView: UIViewRepresentable {
                 metric("Mémoire physique visible", gib(ProcessInfo.processInfo.physicalMemory), "Gio", "Apple ProcessInfo", "La lecture ne teste pas les cellules de mémoire."),
                 metric("Volume contenant l'application", gib(volumeSize), "Gio", "Apple FileManager", "Volume associé à l'application; ce n'est pas nécessairement la capacité commerciale annoncée."),
                 metric("Espace libre du volume", gib(available), "Gio", "Apple FileManager", "La valeur peut changer avec le temps et différer de l'espace affiché dans Réglages."),
-                metric("Capacité maximale de batterie et cycles", nil, "", "Non fournis par les API utilisées", "La charge actuelle ne permet pas de calculer l'état de santé ou les cycles."),
+                metric("Capacité maximale de batterie et cycles", nil, "", "Non fournis par les API utilisées", "La charge actuelle ne permet pas de calculer l'état de santé ou les cycles. Sur certains appareils, consultez Réglages > Batterie > État de la batterie."),
                 metric("Température batterie et processeur", nil, "", "Non fournies par les API utilisées", "Aucune mesure de température n'est inventée."),
                 metric("Date de fabrication de l'appareil ou batterie", nil, "", "Non communiquée", "La version d'iOS ne prouve pas la date de fabrication."),
                 metric("Virus et durée de vie", nil, "", "Non analysés", "Cette lecture ne vérifie pas les fichiers personnels et ne prédit pas la date de panne.")

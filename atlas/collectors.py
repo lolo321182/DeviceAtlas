@@ -206,6 +206,7 @@ def collect_battery(report):
     status = "inconnu"
     status_label = "Non déterminé"
     cap_unit = ""
+    single_battery = False
     if system == "Windows":
         from .battery_probe import wmi_battery_data, powercfg_battery_data, portable_battery_date
         source = "Windows CIM Win32_Battery"
@@ -214,6 +215,7 @@ def collect_battery(report):
             rows = cim("Win32_Battery", ["EstimatedChargeRemaining", "EstimatedRunTime", "DesignCapacity", "FullChargeCapacity", "BatteryStatus"])
             if rows:
                 row = rows[0]
+                single_battery = len(rows) == 1
                 status, status_label = "present", "Batterie détectée"
                 charge = valid_pct(row.get("EstimatedChargeRemaining"))
                 runtime = row.get("EstimatedRunTime")
@@ -237,6 +239,7 @@ def collect_battery(report):
                     data["cycles"] = alternative["cycles"]
                     cycles_source = alternative["source"]
         if data:
+            single_battery = data.get("count") == 1
             if ratio_percent(data.get("full"), data.get("design")) is not None or ratio_percent(full, design) is None:
                 full, design, cap_unit, source = data["full"], data["design"], data["unit"], data["source"]
             cycles = data["cycles"]
@@ -262,6 +265,7 @@ def collect_battery(report):
             batteries = [p for p in sorted(root.iterdir()) if read_text(p / "type") == "Battery"]
             if batteries:
                 p = batteries[0]
+                single_battery = len(batteries) == 1
                 raw_status = read_text(p / "status")
                 status_labels = {"Charging": "En charge", "Discharging": "En décharge", "Full": "Chargée", "Not charging": "Pas en charge", "Unknown": "État inconnu"}
                 status, status_label = "present", status_labels.get(raw_status, "Batterie détectée")
@@ -288,7 +292,9 @@ def collect_battery(report):
     if full is not None and design is not None:
         health = ratio_percent(full, design)
         if health is None: b["notes"].append("Capacités incohérentes ou non exploitables : aucun pourcentage de capacité calculé.")
+        elif health > 100: b["notes"].append("La capacité maximale déclarée dépasse la capacité de conception : cette valeur inhabituelle peut dépendre de la calibration ou des données du fabricant; elle n'est pas corrigée silencieusement.")
     b["status"] = "non_evalue"
+    b["tracking_single_battery"] = single_battery
     b["metrics"] += [metric("presence", "Présence / état", status_label, source=source),
                      metric("charge_pct", "Charge actuelle", charge, "%", charge_origin, charge_source),
                      metric("runtime_minutes", "Autonomie restante estimée", runtime_minutes, "min", "Déclaré", "Windows CIM Win32_Battery" if system == "Windows" else source, "Estimation ponctuelle pour la charge actuelle, affichée uniquement lorsqu'elle est exploitable; ce n'est pas la durée de vie de la batterie."),

@@ -18,6 +18,7 @@ MOBILE = ROOT / "mobile"
 class MobileProjectTests(unittest.TestCase):
     def test_mobile_reuses_current_repair_catalogue(self):
         self.assertEqual((MOBILE / "shared/repair_catalog.js").read_bytes(), (ROOT / "frontend/repair_catalog.js").read_bytes())
+        self.assertEqual((MOBILE / "shared/lifetime.js").read_bytes(), (ROOT / "frontend/lifetime.js").read_bytes())
         desktop = (ROOT / "frontend/repair.js").read_text(encoding="utf-8")
         self.assertEqual((MOBILE / "shared/repair.js").read_text(encoding="utf-8"), desktop.replace('target="_blank"', 'target="_self"'))
 

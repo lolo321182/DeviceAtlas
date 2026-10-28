@@ -1,0 +1,20 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const html=fs.readFileSync('frontend/index.html','utf8');const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
+class Element{constructor(id){this.id=id;this.value='';this.textContent='';this.innerHTML='';this.className='';this.dataset={};this.events={};this.disabled=false;this.classList={add(){},remove(){},toggle(){}};}addEventListener(n,f){this.events[n]=f;}setAttribute(){}removeAttribute(){}}
+const elements=Object.fromEntries(ids.map(id=>[id,new Element(id)]));
+const document={querySelector(s){return s.startsWith('#')?elements[s.slice(1)]||null:null;},querySelectorAll(){return [];},addEventListener(){}};
+const window={location:{hash:''},sessionStorage:{getItem(){return '';}},history:{replaceState(){}},setTimeout(){},scrollTo(){},AtlasLifetime:{warning:'Aucune date de panne ne peut être garantie.',onChange(){}}};
+const context=vm.createContext({document,window,URLSearchParams,Intl,Date,console,fetch:()=>new Promise(()=>{}),setTimeout(){},Blob,URL});
+vm.runInContext(fs.readFileSync('frontend/app.js','utf8'),context);
+const m=(key,value,unit='')=>({key,label:key,value,unit,source:'Test',origin:'Mesuré',note:''});
+context.testReport={scanned_at:'2025-06-01T12:00:00Z',app_version:'test',sections:[{key:'battery',title:'Batterie',description:'',status:'non_evalue',notes:[],metrics:[m('charge_pct',70,'%'),m('health_pct',85,'%')]},{key:'cpu',title:'CPU',description:'',status:'non_evalue',notes:[],metrics:[m('temperature_c',98,'°C')]}],findings:[],limitations:[],lifetime:{message:'Indisponible',reason:'Non validé'},battery_projection:{status:'projection_indicative',message:'Projection de test <script>',limitations:'Limites',confidence:{level:'low',label:'Fiabilité des données : faible',reason:'Ce n’est pas une probabilité.'}},lifetime_review:{storage:{status:'indisponible'},repair:'Consultez le guide.'}};
+vm.runInContext('renderReport(testReport)',context);
+assert.match(elements['battery-confidence'].className,/confidence-low/);
+assert.match(elements['battery-confidence'].textContent,/faible/);
+assert.match(elements['battery-confidence-detail'].textContent,/probabilité/);
+assert.match(elements['life-overview'].innerHTML,/70 %/);
+assert.match(elements['life-overview'].innerHTML,/85 %/);
+assert.match(elements['life-overview'].innerHTML,/&lt;script&gt;/);
+assert.match(elements['print-report'].innerHTML,/Fiabilité des données/);
+assert.match(elements['print-report'].innerHTML,/&lt;script&gt;/);
+console.log('Desktop UI: confidence color and text, separate battery measurements and escaped printed report passed.');

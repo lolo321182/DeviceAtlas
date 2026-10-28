@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "description": "Références locales documentées; aucune durée de panne ou date de support n'est déduite du seul modèle.",
+  "verified_at": "2026-10-28",
+  "sources": [
+    {"id": "android-battery", "url": "https://developer.android.com/reference/android/os/BatteryManager", "scope": "API Android de charge et, si fourni à partir de l'API 34, de cycles"},
+    {"id": "apple-device", "url": "https://developer.apple.com/documentation/uikit/uidevice/batterylevel", "scope": "Charge actuelle accessible à une application iOS"},
+    {"id": "apple-support", "url": "https://support.apple.com/fr-ca/101575", "scope": "État de batterie visible dans les réglages de certains iPhone"},
+    {"id": "windows-battery", "url": "https://learn.microsoft.com/en-us/windows/apps/develop/devices-sensors/get-battery-info", "scope": "Rapports de batterie Windows, selon les données disponibles"}
+  ],
+  "components": []
+}

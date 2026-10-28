@@ -1,5 +1,7 @@
 # DeviceAtlas 0.5 — diagnostic et répertoire de réparation
 
+> Guide historique conservé. Pour les sources 0.6 et le nouveau paquet Debian, consultez [le guide Linux actuel](docs/LINUX.md).
+
 DeviceAtlas est un projet de départ pour comprendre les informations qu'un appareil accepte de fournir. Le diagnostic et le répertoire de réparation tournent localement et sans compte. La section réparation n'utilise pas d'IA et ne nécessite pas de connexion Internet. Sur ordinateur, l'interface s'ouvre dans un navigateur local. Un APK Android debug et un IPA iPhone/iPad non signé ont été compilés ; leur fonctionnement n'a pas encore été confirmé sur de vrais appareils.
 
 ## Démarrer sous Windows

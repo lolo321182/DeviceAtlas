@@ -6,6 +6,7 @@ from .collectors import collect_system, collect_cpu_memory, collect_battery, col
 from .model import create_report, interpret, section
 from .advanced import collect_windows_details, collect_security
 from .projection import project_battery
+from .lifetime import summarize_lifetime
 
 
 class ScanManager:
@@ -55,9 +56,13 @@ class ScanManager:
             interpret(report)
             try:
                 enabled = self.store.enabled()
+                if enabled:
+                    report["battery_tracking_period"] = self.store.battery_period()
+                    report["battery_continuity_confirmed"] = self.store.battery_continuity()
                 report["battery_projection"] = project_battery(report, self.store.list(limit=500) if enabled else [], enabled)
             except Exception:
                 report["battery_projection"] = {"status": "indisponible", "message": "Projection indisponible : historique illisible.", "limitations": "Aucune date de panne ne peut être déduite d'une mesure isolée."}
+            report["lifetime_review"] = summarize_lifetime(report)
             if self.security and isinstance(report.get("security"), dict):
                 report["security"]["antivirus_action"] = self.security.snapshot()
             self.log("Préparation du rapport…", 92)

@@ -16,7 +16,7 @@
 | Installer ou démarrer sur Linux | [Guide Linux](docs/LINUX.md) |
 | Ajouter les fichiers APK, EXE ou autres | [Ajouter mes fichiers](docs/AJOUTER_FICHIERS.md) |
 | Résoudre une erreur | [Dépannage](docs/DEPANNAGE.md) |
-| Comprendre les données et la confidentialité | [Confidentialité](docs/CONFIDENTIALITE.md) · [Capacités détaillées](docs/ARCHITECTURE_ET_CAPACITES.md) |
+| Comprendre les données et la confidentialité | [Confidentialité](docs/CONFIDENTIALITE.md) · [Capacités détaillées](docs/ARCHITECTURE_ET_CAPACITES.md) · [Vieillissement et fiabilité](docs/VIEILLISSEMENT_ET_FIABILITE.md) |
 | Comprendre le code et le tester | [Structure du projet](docs/STRUCTURE.md) · [Tests](docs/TESTS.md) |
 
 ## État par plateforme
@@ -26,7 +26,7 @@
 | Windows 10/11 | Application Python locale, scripts de démarrage et de construction d'un EXE, intégration Microsoft Defender si disponible | La compilation EXE et le comportement sur chaque PC doivent être validés. |
 | Android 8+ | Projet natif Kotlin et répertoire hors ligne ; un APK debug a été compilé sur un PC Windows. | Installation et fonctionnement sur des téléphones et tablettes réels, selon les modèles. |
 | iPhone et iPad, iOS/iPadOS 15+ | Projet Swift ; un IPA de test **non signé** a été compilé sur GitHub Actions. | Signature, installation et essais sur un appareil physique. L'IPA non signé n'est pas une version App Store. |
-| Linux | Application Python et paquet Debian de test dans `dist/`. Le paquet a été extrait et son serveur local vérifié dans un conteneur. | Comportement sur les distributions et matériels réels. |
+| Linux | Application Python et paquet Debian 0.6 de test dans `dist/`, construit en conteneur. Le paquet 0.5 reste conservé. | Comportement sur les distributions et matériels réels. |
 | macOS | Application Python et script de démarrage pour Mac Intel ou Apple Silicon. | Essais sur de vrais Mac ; aucun installateur signé n'est fourni. |
 
 Les projets mobiles ne contiennent pas toutes les fonctions de la version ordinateur. Les captures de charge, mémoire ou stockage ne testent pas l'intégrité physique de ces composants.
@@ -37,7 +37,8 @@ Les projets mobiles ne contiennent pas toutes les fonctions de la version ordina
 - **Batterie** : distingue la charge actuelle de la capacité maximale. Sous Windows, plusieurs sources peuvent être interrogées ; les données restent absentes si le matériel ou le système ne les fournit pas. Une tendance de capacité peut être calculée seulement avec un historique local suffisant et comparable ; ce n'est pas une date de panne garantie.
 - **Sécurité Windows** : présente les informations accessibles de Microsoft Defender, en distinguant les détections historiques des menaces signalées actives. L'analyse complète et le traitement demandent les droits nécessaires et une confirmation. Le traitement concerne toutes les menaces actives connues de Defender au moment de l'action.
 - **Réparation** : 219 fiches de situations avec recherche, catégories, filtres par type d'appareil, vérifications et pistes d'action. Elles ne couvrent pas chaque marque ou modèle. Exemple : un écran en plusieurs morceaux nécessite généralement le remplacement du module ; le guide ne recommande pas de le recoller.
-- **Rapports** : export JSON et impression/PDF via navigateur sur ordinateur ; partage texte explicite sur mobile. L'historique sur ordinateur est facultatif et désactivé au départ.
+- **Fiabilité et vieillissement** : estimation de durée de vie globale indisponible si elle ne peut pas être justifiée ; projection de capacité à 80 % possible sur ordinateur sous conditions strictes, accompagnée d'un indicateur qualitatif coloré. Des scénarios facultatifs sont clairement séparés des mesures. [Méthode et limites](docs/VIEILLISSEMENT_ET_FIABILITE.md).
+- **Rapports** : export JSON et impression/PDF via navigateur sur ordinateur ; partage texte explicite sur mobile. L'historique est facultatif et désactivé au départ sur les plateformes.
 
 Le répertoire fonctionne sans IA et sans connexion. Certaines sources de fabricant s'ouvrent sur demande dans un navigateur. Microsoft Defender peut utiliser ses propres services selon les réglages Windows.
 
@@ -52,6 +53,8 @@ Pour la version Android, ouvrez plutôt le [guide Android](docs/ANDROID.md). Un 
 
 ## Ajouter les fichiers que vous avez compilés
 
+**Attention :** les APK, EXE, IPA et DEB déjà présents ont été ajoutés ou construits avant les dernières modifications de source ; ils ne contiennent pas forcément les nouvelles fonctions. Recompilez et vérifiez les fichiers avant de les diffuser.
+
 Les dossiers de [`fichiers/`](fichiers/README.md) expliquent où retrouver chaque type de fichier. Pour rendre des binaires téléchargeables, la méthode recommandée est de les ajouter à une **release GitHub** après vérification. Le [guide pas à pas](docs/AJOUTER_FICHIERS.md) explique quoi ajouter et comment conserver la visibilité privée du dépôt.
 
 Les fichiers propres au PC de développement, les rapports, bases locales, clés et mots de passe ne doivent pas être ajoutés au dépôt. La compilation iPhone non signée ne demande pas de compte Apple à GitHub.
@@ -64,6 +67,8 @@ Les fichiers propres au PC de développement, les rapports, bases locales, clés
 python -m unittest discover -s tests -v
 node tests/test_repair_ui.cjs
 node tests/test_mobile_ui.cjs
+node tests/test_lifetime_ui.cjs
+node tests/test_desktop_lifetime_ui.cjs
 ```
 
 Les tests d'interface utilisent un DOM simulé. Ils ne remplacent pas une installation sur appareil réel. Les compilations manuelles sur GitHub sont décrites dans le [guide des tests](docs/TESTS.md) et peuvent consommer le quota Actions d'un dépôt privé.

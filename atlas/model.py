@@ -1,11 +1,13 @@
 """The portable data model and conservative interpretation rules."""
 from datetime import datetime, timezone
+import math
 from . import __version__
 
 
 def metric(key, label, value, unit="", origin="Déclaré", source="Système", note=""):
     return {"key": key, "label": label, "value": value, "unit": unit,
-            "origin": origin, "source": source, "note": note}
+            "origin": origin, "source": source, "note": note,
+            "status": "indisponible" if value is None or value == "" else "disponible"}
 
 
 def section(key, title, description):
@@ -20,7 +22,7 @@ def create_report():
         "environment": {}, "sections": [], "findings": [],
         "lifetime": {
             "status": "indisponible",
-            "message": "Estimation indisponible : données insuffisantes pour produire une prédiction fiable.",
+            "message": "Estimation de durée de vie indisponible : les données accessibles ne permettent pas de calculer une durée restante fiable.",
             "reason": "Aucun modèle de durée de vie validé sur des données comparables n'est inclus. Une mesure ponctuelle ne prédit pas une date de panne.",
         },
         "limitations": [
@@ -34,11 +36,15 @@ def create_report():
     }
 
 
-def ratio_percent(full, design):
+def ratio_percent(full, design, full_unit=None, design_unit=None):
     """Same-unit capacity ratio only; reject implausible sensor values."""
     if isinstance(full, bool) or isinstance(design, bool):
         return None
     if not isinstance(full, (float, int)) or not isinstance(design, (float, int)):
+        return None
+    if not math.isfinite(full) or not math.isfinite(design):
+        return None
+    if (full_unit is not None or design_unit is not None) and (not full_unit or full_unit != design_unit):
         return None
     if design <= 0 or full <= 0:
         return None

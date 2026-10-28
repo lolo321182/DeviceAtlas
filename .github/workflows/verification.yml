@@ -24,3 +24,7 @@ jobs:
         run: node tests/test_repair_ui.cjs
       - name: Interface mobile simulée
         run: node tests/test_mobile_ui.cjs
+      - name: Scénarios de durée de vie simulés
+        run: node tests/test_lifetime_ui.cjs
+      - name: Affichage de la fiabilité sur ordinateur
+        run: node tests/test_desktop_lifetime_ui.cjs

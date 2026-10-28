@@ -54,6 +54,7 @@ class Handler(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
         files = {"/": ("index.html", "text/html; charset=utf-8"),
                  "/app.js": ("app.js", "text/javascript; charset=utf-8"),
+                 "/lifetime.js": ("lifetime.js", "text/javascript; charset=utf-8"),
                  "/repair_catalog.js": ("repair_catalog.js", "text/javascript; charset=utf-8"),
                  "/repair.js": ("repair.js", "text/javascript; charset=utf-8"),
                  "/style.css": ("style.css", "text/css; charset=utf-8")}
@@ -102,6 +103,16 @@ class Handler(BaseHTTPRequestHandler):
                 if data.get("confirm") is not True: return self.send_json(400, {"error": "Confirmation requise."})
                 self.server.store.clear()
                 return self.send_json(200, {"cleared": True})
+            if path == "/api/history/battery-replaced":
+                if data.get("confirm") is not True: return self.send_json(400, {"error": "Confirmation requise."})
+                if not self.server.store.enabled(): return self.send_json(409, {"error": "Activez d'abord l'historique local."})
+                self.server.store.battery_period(reset=True)
+                return self.send_json(200, {"updated": True})
+            if path == "/api/history/battery-continuity":
+                if data.get("confirm") is not True: return self.send_json(400, {"error": "Confirmation requise."})
+                if not self.server.store.enabled(): return self.send_json(409, {"error": "Activez d'abord l'historique local."})
+                self.server.store.battery_continuity(confirm=True)
+                return self.send_json(200, {"confirmed": True})
         except Exception:
             return self.send_json(500, {"error": "L'opération locale a échoué."})
         return self.send_json(404, {"error": "Route introuvable."})

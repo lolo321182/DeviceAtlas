@@ -6,6 +6,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DEST = ROOT / "mobile" / "shared"
 DEST.mkdir(parents=True, exist_ok=True)
 shutil.copyfile(ROOT / "frontend" / "repair_catalog.js", DEST / "repair_catalog.js")
+shutil.copyfile(ROOT / "frontend" / "lifetime.js", DEST / "lifetime.js")
 source = (ROOT / "frontend" / "repair.js").read_text(encoding="utf-8")
 # Native WebViews open external source links in the system browser themselves.
 source = source.replace('target="_blank"', 'target="_self"')

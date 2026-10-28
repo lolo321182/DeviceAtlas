@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import sqlite3
 import threading
+import uuid
 
 
 def default_path():
@@ -49,9 +50,29 @@ class HistoryStore:
             with self._db() as db:
                 db.execute("INSERT INTO scans(scanned_at, report) VALUES(?, ?)",
                            (report["scanned_at"], json.dumps(report, ensure_ascii=False)))
-                # Bounded retention. Oldest results are removed only from the app's own history.
-                db.execute("DELETE FROM scans WHERE id NOT IN (SELECT id FROM scans ORDER BY id DESC LIMIT 500)")
             return True
+
+    def battery_period(self, reset=False):
+        """Random local period, not a battery serial; only after history is enabled."""
+        with self.lock:
+            if not self.enabled(): return None
+            with self._db() as db:
+                row = db.execute("SELECT value FROM preferences WHERE key='battery_period'").fetchone()
+                value = uuid.uuid4().hex if reset or not row else row[0]
+                if reset or not row:
+                    db.execute("INSERT OR REPLACE INTO preferences(key,value) VALUES('battery_period',?)", (value,))
+                    db.execute("INSERT OR REPLACE INTO preferences(key,value) VALUES('battery_continuity','off')")
+                return value
+
+    def battery_continuity(self, confirm=False):
+        with self.lock:
+            if not self.enabled(): return False
+            self.battery_period()
+            with self._db() as db:
+                if confirm:
+                    db.execute("INSERT OR REPLACE INTO preferences(key,value) VALUES('battery_continuity','on')")
+                row = db.execute("SELECT value FROM preferences WHERE key='battery_continuity'").fetchone()
+                return bool(row and row[0] == "on")
 
     def list(self, limit=100):
         with self.lock:

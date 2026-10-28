@@ -27,6 +27,8 @@ class MainActivity : Activity() {
     private lateinit var webView: WebView
     private val sources = setOf("support.apple.com", "support.google.com", "support.microsoft.com", "learn.microsoft.com")
     private val home = "https://appassets.androidplatform.net/assets/index.html"
+    private val historyLock = Any()
+    private val historyPreferences by lazy { getSharedPreferences("deviceatlas_history", Context.MODE_PRIVATE) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -96,6 +98,9 @@ class MainActivity : Activity() {
         }
         val tempRaw = battery?.takeIf { it.hasExtra(BatteryManager.EXTRA_TEMPERATURE) }?.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, Int.MIN_VALUE)
         val temperature = if (tempRaw != null && tempRaw in -400..1200) tempRaw / 10.0 else null
+        val cycles = if (Build.VERSION.SDK_INT >= 34 && battery?.hasExtra(BatteryManager.EXTRA_CYCLE_COUNT) == true) {
+            battery.getIntExtra(BatteryManager.EXTRA_CYCLE_COUNT, -1).takeIf { it in 0..999999 }
+        } else null
         val memory = runCatching {
             val manager = getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
             ActivityManager.MemoryInfo().also { manager.getMemoryInfo(it) }
@@ -115,7 +120,8 @@ class MainActivity : Activity() {
         metrics.put(metric("Mémoire actuellement disponible", memory?.availMem?.let(::gib), "Gio", "Android ActivityManager"))
         metrics.put(metric("Volume contenant l'application", gib(appDir.totalSpace), "Gio", "Système de fichiers Android", "Volume système associé à l'application; ce n'est pas nécessairement la capacité commerciale totale."))
         metrics.put(metric("Espace disponible à l'application", gib(appDir.usableSpace), "Gio", "Système de fichiers Android", "La valeur peut dépendre des quotas et changer avec le temps."))
-        metrics.put(metric("Capacité maximale de batterie et cycles", null, "", "Non communiqués par cette application", "Les API utilisées ne fournissent pas une capacité maximale validée ni le nombre de cycles pour tous les appareils."))
+        metrics.put(metric("Cycles de batterie", cycles, "cycles", "Android BatteryManager · API 34+", "Disponible seulement si le système et le matériel fournissent le compteur; ne prédit pas une date de panne."))
+        metrics.put(metric("Capacité maximale de batterie", null, "%", "Non communiquée par les API utilisées", "La charge actuelle et l'état déclaré ne permettent pas de déduire la capacité maximale."))
         metrics.put(metric("Date de fabrication de l'appareil ou batterie", null, "", "Non communiquée", "La version du système ne prouve pas la date de fabrication."))
         metrics.put(metric("Virus et durée de vie", null, "", "Non analysés", "Cette lecture ne vérifie pas les fichiers personnels et ne prédit pas la date de panne."))
         return JSONObject().apply {
@@ -125,7 +131,35 @@ class MainActivity : Activity() {
     }
 
     inner class AtlasBridge {
-        @JavascriptInterface fun snapshot(): String = try { deviceSnapshot().toString() } catch (_: Exception) { JSONObject().put("error", "Lecture indisponible").toString() }
+        @JavascriptInterface fun snapshot(): String = try {
+            val report = deviceSnapshot()
+            synchronized(historyLock) {
+                if (historyPreferences.getBoolean("enabled", false)) {
+                    val reports = JSONArray(historyPreferences.getString("reports", "[]") ?: "[]")
+                    reports.put(report)
+                    if (!historyPreferences.edit().putString("reports", reports.toString()).commit()) {
+                        report.put("history_warning", "Enregistrement local impossible pour ce relevé.")
+                    }
+                }
+            }
+            report.toString()
+        } catch (_: Exception) { JSONObject().put("error", "Lecture indisponible").toString() }
+        @JavascriptInterface fun historyState(): String = synchronized(historyLock) {
+            try {
+                val all = JSONArray(historyPreferences.getString("reports", "[]") ?: "[]")
+                val visible = JSONArray()
+                for (i in (all.length() - 50).coerceAtLeast(0) until all.length()) visible.put(all.getJSONObject(i))
+                JSONObject().put("enabled", historyPreferences.getBoolean("enabled", false)).put("count", all.length()).put("reports", visible).toString()
+            } catch (_: Exception) { JSONObject().put("error", "Historique local illisible").toString() }
+        }
+        @JavascriptInterface fun setHistoryEnabled(enabled: Boolean): String {
+            synchronized(historyLock) { historyPreferences.edit().putBoolean("enabled", enabled).commit() }
+            return historyState()
+        }
+        @JavascriptInterface fun clearHistory(): String {
+            synchronized(historyLock) { historyPreferences.edit().remove("reports").commit() }
+            return historyState()
+        }
         @JavascriptInterface fun shareReport(report: String) {
             if (report.length > 50000 || runCatching { JSONObject(report) }.isFailure) return
             runOnUiThread {

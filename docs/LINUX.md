@@ -16,10 +16,10 @@ Les lectures utilisent notamment `/proc` et `/sys` lorsque disponibles. La batte
 
 ## Debian / Ubuntu : paquet de test
 
-Le dépôt contient `dist/DeviceAtlas_0.5_all.deb`, construit avec `dpkg-deb`. Le paquet a été extrait et son serveur local vérifié dans un conteneur ; l'installation complète sur chaque distribution reste à tester. Depuis la racine du projet :
+Le dépôt contient `dist/DeviceAtlas_0.6_all.deb`, construit avec `dpkg-deb`. Le paquet antérieur 0.5 reste conservé. Le paquet a été extrait et son serveur local vérifié dans un conteneur ; l'installation complète sur chaque distribution reste à tester. Depuis la racine du projet :
 
 ```bash
-sudo apt install ./dist/DeviceAtlas_0.5_all.deb
+sudo apt install ./dist/DeviceAtlas_0.6_all.deb
 ```
 
 Il déclare Python 3.10+ comme dépendance et ajoute une entrée DeviceAtlas au menu. La commande `deviceatlas` lance également l'application. L'usage de `sudo` installe le paquet sur le système ; il n'est pas requis pour démarrer les sources dans un dossier accessible.
@@ -32,6 +32,6 @@ Sur une distribution avec `dpkg-deb` :
 python3 packaging/linux/build_deb.py
 ```
 
-Le script écrit `dist/DeviceAtlas_0.5_all.deb` et **refuse d'écraser** un fichier déjà présent. Conservez l'ancien paquet dans un autre dossier si vous souhaitez reconstruire. Il n'existe pas encore de paquet RPM ou AppImage validé dans ce projet.
+Le script écrit `dist/DeviceAtlas_0.6_all.deb` et **refuse d'écraser** un fichier déjà présent. Conservez l'ancien paquet dans un autre dossier si vous souhaitez reconstruire. Il n'existe pas encore de paquet RPM ou AppImage validé dans ce projet.
 
 Voir aussi [Ajouter mes fichiers](AJOUTER_FICHIERS.md) pour joindre un paquet à une release.

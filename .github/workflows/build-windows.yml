@@ -18,7 +18,7 @@ jobs:
       - name: Installer les outils de compilation
         run: python -m pip install -r requirements-build.txt
       - name: Construire l'EXE de test
-        run: python -m PyInstaller --onefile --console --name DeviceAtlas --add-data "frontend:frontend" DeviceAtlas.py
+        run: python -m PyInstaller --onefile --console --name DeviceAtlas --add-data "frontend:frontend" --add-data "atlas/component_sources.json:atlas" DeviceAtlas.py
       - name: Vérifier la présence de l'EXE
         shell: pwsh
         run: |
