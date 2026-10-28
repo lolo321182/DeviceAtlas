@@ -59,15 +59,7 @@ class CoffreTests(unittest.TestCase):
             root=Path(d);source=root/'source';source.mkdir();(source/'private_name_test.txt').write_text('TEST_CONTENU_CONFIDENTIEL',encoding='utf8')
             (source/'.cache_hidden').write_text('test cache',encoding='utf8')
             archive=root/'coffre.7z'
-            if os.environ.get('DEVICEATLAS_DIAGNOSTIC')=='1':
-                def debug(args,password):
-                    result=subprocess.run(args,input=(password+'\n')*2,encoding='utf8',errors='replace',stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
-                    output=(result.stdout or '').replace(PASSWORD,'[mot de passe fictif]').replace('wrong-fixture-password','[mot de passe fictif incorrect]')
-                    print('Diagnostic 7-Zip',args[1],': code',result.returncode,output[-1200:])
-                    return result.returncode==0
-            else:
-                debug=coffre.executer_7zip
-            with patch('protection.coffre.mot_de_passe',return_value=PASSWORD), patch('protection.coffre.executer_7zip',side_effect=debug):
+            with patch('protection.coffre.mot_de_passe',return_value=PASSWORD), contextlib.redirect_stdout(io.StringIO()):
                 coffre.creer(source,archive)
             encrypted=archive.read_bytes()
             self.assertNotIn(b'TEST_CONTENU_CONFIDENTIEL',encrypted)
