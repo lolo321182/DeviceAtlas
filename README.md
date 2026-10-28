@@ -79,6 +79,7 @@ Ouvrez l'exécution GitHub correspondante, puis téléchargez l'artefact en bas 
 - [Windows EXE de test non signé](https://github.com/lolo321182/DeviceAtlas/actions/runs/40777735577)
 - [iPhone/iPad IPA non signé](https://github.com/lolo321182/DeviceAtlas/actions/runs/40777735664)
 - [Linux DEB de test](https://github.com/lolo321182/DeviceAtlas/actions/runs/40778683147) : il contient les sources Python en clair.
+- [Prototype Xbox UWP non signé](https://github.com/lolo321182/DeviceAtlas/actions/runs/40778921840) : fichier MSIX et dépendances x64 ; signature et mode développeur nécessaires avant un essai.
 
 **Compilations antérieures 0.6.1 :**
 

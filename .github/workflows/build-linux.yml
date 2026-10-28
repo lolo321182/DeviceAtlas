@@ -2,9 +2,6 @@ name: Construire le paquet Linux Debian
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/build-linux.yml'
 
 permissions:
   contents: read

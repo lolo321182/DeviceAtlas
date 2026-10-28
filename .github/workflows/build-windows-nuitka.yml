@@ -2,9 +2,6 @@ name: Construire DeviceAtlas Windows en code natif
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/build-windows-nuitka.yml'
 
 permissions:
   contents: read
