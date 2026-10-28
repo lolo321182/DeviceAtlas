@@ -77,6 +77,7 @@ Ouvrez l'exécution GitHub correspondante, puis téléchargez l'artefact en bas 
 
 - [Android debug et release non signé (APK et AAB)](https://github.com/lolo321182/DeviceAtlas/actions/runs/40777735730) : le release doit être signé avant installation ou publication.
 - [Windows EXE de test non signé](https://github.com/lolo321182/DeviceAtlas/actions/runs/40777735577)
+- [Windows EXE natif Nuitka non signé](https://github.com/lolo321182/DeviceAtlas/actions/runs/40778994395) : modules Python compilés ; démarrage et interface locale vérifiés sur le serveur de compilation.
 - [iPhone/iPad IPA non signé](https://github.com/lolo321182/DeviceAtlas/actions/runs/40777735664)
 - [Linux DEB de test](https://github.com/lolo321182/DeviceAtlas/actions/runs/40778683147) : il contient les sources Python en clair.
 - [Prototype Xbox UWP non signé](https://github.com/lolo321182/DeviceAtlas/actions/runs/40778921840) : fichier MSIX et dépendances x64 ; signature et mode développeur nécessaires avant un essai.

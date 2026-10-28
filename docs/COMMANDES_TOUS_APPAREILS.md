@@ -51,7 +51,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Compilation native échouée.' }
 Get-Item "$buildRoot\DeviceAtlas-natif.exe"
 ```
 
-La première compilation peut être longue et télécharger des composants. Testez le fichier sur vos ordinateurs ; il n'est pas signé. Sur GitHub, le workflow manuel **Construire DeviceAtlas Windows en code natif** peut essayer cette même compilation sans téléverser votre clé.
+La première compilation peut être longue et télécharger des composants. Testez le fichier sur vos ordinateurs ; il n'est pas signé. Une [compilation GitHub 0.6.2](https://github.com/lolo321182/DeviceAtlas/actions/runs/40778994395) a réussi : son démarrage et son interface locale ont été vérifiés sur la machine de compilation. Le workflow manuel **Construire DeviceAtlas Windows en code natif** permet de la refaire sans téléverser votre clé.
 
 ## Android : APK release et AAB
 
