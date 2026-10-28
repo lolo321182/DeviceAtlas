@@ -83,7 +83,9 @@ def creer(source, output=None):
     password = mot_de_passe(nouveau=True)
     if not executer_7zip([tool, "a", "-t7z", "-mhe=on", "-p", "-sse", "--", str(target), str(source)], password):
         raise CoffreError("Échec de création. Une archive incomplète peut être présente à l'emplacement choisi ; elle n'est pas validée.")
-    if not executer_7zip([tool, "t", "-p", "--", str(target)], password):
+    # For an existing encrypted archive, 7-Zip prompts when -p is omitted;
+    # an empty -p is treated as an empty password on some versions.
+    if not executer_7zip([tool, "t", "--", str(target)], password):
         raise CoffreError("Le test du coffre a échoué. Les originaux sont conservés ; n'utilisez pas cette archive comme sauvegarde vérifiée.")
     print(f"Coffre chiffré et testé : {target}")
     return target
@@ -97,12 +99,12 @@ def restaurer(archive, destination):
     if not destination.parent.is_dir(): raise CoffreError("Le dossier parent de destination n'existe pas.")
     tool = trouver_7zip()
     password = mot_de_passe(nouveau=False)
-    if not executer_7zip([tool, "t", "-p", "--", str(archive)], password):
+    if not executer_7zip([tool, "t", "--", str(archive)], password):
         raise CoffreError("Mot de passe incorrect ou archive endommagée. Aucun fichier n'a été restauré.")
     # A new output folder ensures the script never overwrites existing files.
     try: destination.mkdir(exist_ok=False)
     except OSError as exc: raise CoffreError("Création du dossier de destination impossible.") from exc
-    if not executer_7zip([tool, "x", "-p", "-o" + str(destination), "--", str(archive)], password):
+    if not executer_7zip([tool, "x", "-o" + str(destination), "--", str(archive)], password):
         raise CoffreError("Restauration incomplète. Le dossier créé peut contenir des fichiers partiels ; aucun ancien fichier n'a été remplacé.")
     print(f"Copie restaurée dans : {destination}. Les fichiers extraits ne sont plus chiffrés.")
     return destination

@@ -31,6 +31,7 @@ class CoffreTests(unittest.TestCase):
             self.assertNotIn(PASSWORD,' '.join(args))
             self.assertEqual(run.call_args_list[0].kwargs['input'],(PASSWORD+'\n')*2)
             self.assertEqual(len(run.call_args_list),2)
+            self.assertNotIn('-p',run.call_args_list[1].args[0])
             self.assertEqual((source/'data.txt').read_text(),'user data')
 
     def test_refuses_overwrites_and_archive_inside_source(self):

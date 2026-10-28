@@ -2,6 +2,9 @@ name: Construire DeviceAtlas pour Android
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/build-android.yml'
 
 permissions:
   contents: read
