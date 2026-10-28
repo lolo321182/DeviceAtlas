@@ -1,0 +1,53 @@
+name: Construire le prototype Xbox Release
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/build-xbox-release.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  xbox-release:
+    runs-on: windows-2025
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+      - uses: microsoft/setup-msbuild@v2
+      - name: Compiler le prototype UWP x64 Release non signe
+        shell: pwsh
+        run: |
+          msbuild consoles/xbox/DeviceAtlasXbox.csproj /restore /p:Configuration=Release /p:Platform=x64 /p:GenerateAppxPackageOnBuild=true /p:AppxBundle=Never /p:AppxPackageSigningEnabled=false /p:UapAppxPackageBuildMode=SideloadOnly /p:AppxPackageDir="$env:RUNNER_TEMP\DeviceAtlasXboxRelease\"
+          if ($LASTEXITCODE -ne 0) { throw 'Compilation Xbox Release echouee.' }
+      - name: Verifier le paquet et ses dependances
+        shell: pwsh
+        run: |
+          $packages = @(Get-ChildItem "$env:RUNNER_TEMP\DeviceAtlasXboxRelease" -Recurse -Filter 'DeviceAtlasXbox_*.msix' -File)
+          if ($packages.Count -ne 1) { throw 'Le paquet principal Xbox Release est introuvable.' }
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $zip = [System.IO.Compression.ZipFile]::OpenRead($packages[0].FullName)
+          try {
+            if (-not $zip.GetEntry('Assets/LICENSE.md')) { throw 'Licence absente du paquet.' }
+            if ($zip.GetEntry('AppxSignature.p7x')) { throw 'Le paquet doit etre non signe.' }
+            $entry = $zip.GetEntry('AppxManifest.xml')
+            if (-not $entry) { throw 'Manifeste absent.' }
+            $reader = [System.IO.StreamReader]::new($entry.Open())
+            try { [xml]$manifest = $reader.ReadToEnd() } finally { $reader.Dispose() }
+            $deps = @($manifest.Package.Dependencies.PackageDependency)
+            $debug = @($deps | Where-Object { $_.Name -match '(?i)debug' })
+            if ($debug.Count -gt 0) { throw 'Dependances de debogage presentes dans le manifeste.' }
+            $deps | ForEach-Object { Write-Host "Dependance : $($_.Name) $($_.MinVersion)" }
+          } finally { $zip.Dispose() }
+          $debugPackages = @(Get-ChildItem "$env:RUNNER_TEMP\DeviceAtlasXboxRelease" -Recurse -Filter '*.appx' -File | Where-Object { $_.Name -match '(?i)debug' })
+          if ($debugPackages.Count -gt 0) { throw 'Paquets de dependance Debug presents.' }
+      - name: Mettre le prototype Release non signe a disposition
+        uses: actions/upload-artifact@v6
+        with:
+          name: DeviceAtlas-Xbox-Release-non-signe
+          path: |
+            ${{ runner.temp }}/DeviceAtlasXboxRelease/**/*.msix
+            ${{ runner.temp }}/DeviceAtlasXboxRelease/**/Dependencies/x64/*.appx
+          if-no-files-found: error
+          retention-days: 7
