@@ -33,9 +33,9 @@
 | Windows 10/11 | Application Python locale ; EXE 0.6.2 de test non signé compilé sur GitHub Actions ; intégration Defender si disponible | Démarrage et comportement sur des PC Windows réels à vérifier. |
 | Android 8+ | Projet natif Kotlin et répertoire hors ligne ; APK debug 0.6.2 et paquets release R8 non signés compilés sur GitHub Actions. | Signature du release, installation et fonctionnement sur des téléphones et tablettes réels. |
 | iPhone et iPad, iOS/iPadOS 15+ | Projet Swift ; IPA 0.6.2 de test **non signé** compilé sur GitHub Actions. | Signature, installation et essais sur un appareil physique. L'IPA non signé n'est pas une version App Store. |
-| Linux | Application Python et paquet Debian 0.6.1 de test dans `dist/`, construit en conteneur. Les anciens paquets restent conservés. | Comportement sur les distributions et matériels réels. |
+| Linux | Application Python ; paquet Debian 0.6.2 construit sur GitHub et contenant les sources lisibles. Les anciens paquets restent conservés. | Comportement sur les distributions et matériels réels. |
 | macOS | Application Python et script de démarrage pour Mac Intel ou Apple Silicon. | Essais sur de vrais Mac ; aucun installateur signé n'est fourni. |
-| Xbox | Nouveau prototype UWP x64 : lecture limitée de la famille système et, si exposée, de la charge. Les instructions de compilation sont fournies. | Compilation, signature, mode développeur Xbox et essai réel à vérifier. Ce n'est pas la version bureau complète. |
+| Xbox | Prototype UWP x64 non signé compilé sur GitHub : lecture limitée de la famille système et, si exposée, de la charge. | Signature, mode développeur Xbox et essai réel à vérifier. Ce n'est pas la version bureau complète. |
 | Nintendo Switch, PlayStation | Démarches officielles et limites documentées. | Pas de projet natif, SDK, paquet ni commande de compilation DeviceAtlas disponibles ici. |
 
 Les projets mobiles ne contiennent pas toutes les fonctions de la version ordinateur. Les captures de charge, mémoire ou stockage ne testent pas l'intégrité physique de ces composants.
@@ -78,6 +78,7 @@ Ouvrez l'exécution GitHub correspondante, puis téléchargez l'artefact en bas 
 - [Android debug et release non signé (APK et AAB)](https://github.com/lolo321182/DeviceAtlas/actions/runs/40777735730) : le release doit être signé avant installation ou publication.
 - [Windows EXE de test non signé](https://github.com/lolo321182/DeviceAtlas/actions/runs/40777735577)
 - [iPhone/iPad IPA non signé](https://github.com/lolo321182/DeviceAtlas/actions/runs/40777735664)
+- [Linux DEB de test](https://github.com/lolo321182/DeviceAtlas/actions/runs/40778683147) : il contient les sources Python en clair.
 
 **Compilations antérieures 0.6.1 :**
 

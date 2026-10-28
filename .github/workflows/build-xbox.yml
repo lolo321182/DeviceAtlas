@@ -21,10 +21,23 @@ jobs:
         run: |
           msbuild consoles/xbox/DeviceAtlasXbox.csproj /restore /p:Configuration=Debug /p:Platform=x64 /p:GenerateAppxPackageOnBuild=true /p:AppxBundle=Never /p:AppxPackageSigningEnabled=false /p:UapAppxPackageBuildMode=SideloadOnly /p:AppxPackageDir="$env:RUNNER_TEMP\DeviceAtlasXboxPackages\"
           if ($LASTEXITCODE -ne 0) { throw 'Compilation Xbox UWP échouée.' }
+      - name: Vérifier le vrai paquet et sa licence
+        shell: pwsh
+        run: |
+          $packages = @(Get-ChildItem "$env:RUNNER_TEMP\DeviceAtlasXboxPackages" -Recurse -Filter 'DeviceAtlasXbox_*.msix' -File)
+          if ($packages.Count -ne 1) { throw 'Le paquet principal DeviceAtlas Xbox est introuvable.' }
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $zip = [System.IO.Compression.ZipFile]::OpenRead($packages[0].FullName)
+          try {
+            if (-not ($zip.Entries | Where-Object { $_.FullName -ieq 'Assets/LICENSE.md' })) { throw 'Licence absente du paquet Xbox.' }
+            if ($zip.Entries | Where-Object { $_.FullName -ieq 'AppxSignature.p7x' }) { throw 'Ce paquet de test devait être non signé.' }
+          } finally { $zip.Dispose() }
       - name: Mettre le paquet UWP non signé à disposition
         uses: actions/upload-artifact@v6
         with:
           name: DeviceAtlas-Xbox-prototype-non-signe
-          path: ${{ runner.temp }}/DeviceAtlasXboxPackages/**/*.appx
+          path: |
+            ${{ runner.temp }}/DeviceAtlasXboxPackages/**/*.msix
+            ${{ runner.temp }}/DeviceAtlasXboxPackages/**/Dependencies/x64/*.appx
           if-no-files-found: error
           retention-days: 7

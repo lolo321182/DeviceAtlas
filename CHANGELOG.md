@@ -7,7 +7,7 @@ Les versions ci-dessous décrivent le développement observé, pas des versions 
 - Android release : réduction et obfuscation du code natif avec R8 ; l'interface et les fiches incluses restent lisibles. Paquets à signer avant installation ou publication.
 - Option de compilation Windows avec Nuitka pour traduire les modules Python en code natif, sans promettre de protection absolue.
 - Préparation d'un ZIP de distribution contenant un fichier choisi, la licence et une empreinte, sans suppression ni écrasement.
-- Prototype UWP Xbox en lecture limitée, à compiler, signer et tester ; aucun accès garanti au matériel interne de la console.
+- Prototype UWP Xbox en lecture limitée, compilé non signé sur GitHub, à signer et tester ; aucun accès garanti au matériel interne de la console.
 - Instructions détaillées de compilation, limites Switch et PlayStation et distinction entre dépôt privé et distribution.
 
 ## 0.6.1 — licence et coffre local

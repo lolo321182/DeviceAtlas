@@ -9,11 +9,13 @@ Ce guide concerne les **sources 0.6.2**. Téléchargez la dernière version du d
 | iPhone / iPad | `.ipa` non signé pour essai ou archive Xcode | Projet iOS ; signature et essai nécessaires | Mac avec Xcode ou compilation non signée par GitHub Actions |
 | Linux Debian / Ubuntu | `.deb` | Application Python ; le paquet contient des sources lisibles | Linux + `dpkg-deb` |
 | macOS | exécutable Mach-O non signé | Version bureau ; essai sur Mac nécessaire | Mac + Python et PyInstaller |
-| Xbox | `.appx` non signé pour un prototype UWP x64 | Prototype limité ; mode développeur, signature et essais nécessaires | Windows + Visual Studio UWP et accès approprié à Xbox |
+| Xbox | `.msix` non signé pour un prototype UWP x64 | Prototype limité ; mode développeur, signature et essais nécessaires | Windows + Visual Studio UWP et accès approprié à Xbox |
 | Nintendo Switch / Switch 2 | Aucun fichier DeviceAtlas disponible | Accès développeur et adaptation à créer | Voir Nintendo ci-dessous |
 | PlayStation | Aucun fichier DeviceAtlas disponible | Accès développeur et adaptation à créer | Voir PlayStation ci-dessous |
 
 Aucun de ces fichiers n'est garanti illisible ou impossible à modifier. Les outils de compilation de chaque plateforme ne peuvent pas créer un programme conçu pour une autre plateforme par simple changement d'extension. [Protection et distribution](DISTRIBUTION_ET_PROTECTION.md).
+
+Les derniers résultats compilés sur GitHub Actions, y compris les artefacts Android, Windows, iOS, Linux et le prototype Xbox, sont liés depuis le [README](../README.md). Ils sont conservés temporairement et peuvent être non signés.
 
 ## Windows : créer un EXE dans un nouveau dossier
 
@@ -178,7 +180,7 @@ La signature Apple et la notarisation sont distinctes. Compilez et testez sur l'
 
 ## Xbox : prototype UWP, accès officiel
 
-Ce prototype n'est pas la version PC complète : il affiche la famille système et la charge si l'API l'expose, ainsi que la licence. Il ne lit pas les fichiers de la console, ne fait pas d'analyse antivirus et ne prédit pas l'usure. Il n'inclut pas encore le répertoire complet de réparation. Son fonctionnement réel sur Xbox n'est pas garanti.
+Ce prototype n'est pas la version PC complète : il affiche la famille système et la charge si l'API l'expose, ainsi que la licence. Il ne lit pas les fichiers de la console, ne fait pas d'analyse antivirus et ne prédit pas l'usure. Il n'inclut pas encore le répertoire complet de réparation. La compilation UWP a réussi sur GitHub ; son installation et son fonctionnement réel sur Xbox ne sont pas encore vérifiés.
 
 Installez Visual Studio avec la charge de travail UWP et le SDK Windows 10.0.26100.0. Ouvrez **Developer PowerShell for Visual Studio** à la racine du projet :
 
@@ -191,10 +193,10 @@ Copy-Item -Path (Get-Location).Path -Destination "$buildRoot\source" -Recurse
 Set-Location "$buildRoot\source"
 msbuild .\consoles\xbox\DeviceAtlasXbox.csproj /restore /p:Configuration=Debug /p:Platform=x64 /p:GenerateAppxPackageOnBuild=true /p:AppxBundle=Never /p:AppxPackageSigningEnabled=false /p:UapAppxPackageBuildMode=SideloadOnly "/p:AppxPackageDir=$buildRoot\paquets\"
 if ($LASTEXITCODE -ne 0) { throw 'Compilation UWP Xbox échouée.' }
-Get-ChildItem "$buildRoot\paquets" -Recurse -Filter *.appx
+Get-ChildItem "$buildRoot\paquets" -Recurse -Filter 'DeviceAtlasXbox_*.msix'
 ```
 
-Le `.appx` ainsi créé est **non signé** et ne s'installe pas directement. Le déploiement sur une Xbox compatible passe par le mode développeur et les outils officiels Microsoft, une configuration de compte et de signature appropriée, et peut demander de revenir en mode normal pour jouer. Ne modifiez pas les protections de la console pour installer ce prototype. Les règles d'acceptation et de publication sont distinctes. Suivez les indications actuelles de [Microsoft sur le développement UWP Xbox](https://learn.microsoft.com/en-us/windows/uwp/xbox-apps/getting-started) et consultez la [FAQ](https://learn.microsoft.com/en-us/windows/uwp/xbox-apps/frequently-asked-questions).
+Le `.msix` ainsi créé est **non signé** et ne s'installe pas directement. Le déploiement sur une Xbox compatible passe par le mode développeur et les outils officiels Microsoft, une configuration de compte et de signature appropriée, et peut demander de revenir en mode normal pour jouer. Ne modifiez pas les protections de la console pour installer ce prototype. Les règles d'acceptation et de publication sont distinctes. Suivez les indications actuelles de [Microsoft sur le développement UWP Xbox](https://learn.microsoft.com/en-us/windows/uwp/xbox-apps/getting-started) et consultez la [FAQ](https://learn.microsoft.com/en-us/windows/uwp/xbox-apps/frequently-asked-questions).
 
 ## Nintendo Switch et Switch 2
 
