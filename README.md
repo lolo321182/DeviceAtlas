@@ -6,6 +6,8 @@
 
 > **État : version de développement et de test.** Les informations affichées dépendent des appareils et des systèmes. Une donnée absente ne prouve pas qu'un composant est sain. L'application ne connaît pas la date de panne d'un appareil et ne remplace ni un diagnostic professionnel ni une sauvegarde.
 
+**Sources actuelles : 0.6.2.** Les fichiers 0.6.1 publiés auparavant restent conservés : ils ne contiennent pas nécessairement les nouveautés ci-dessous.
+
 ## Commencer
 
 | Ce que vous voulez faire | Instructions |
@@ -18,6 +20,8 @@
 | Installer ou démarrer sur Linux | [Guide Linux](docs/LINUX.md) |
 | Ajouter les fichiers APK, EXE ou autres | [Ajouter mes fichiers](docs/AJOUTER_FICHIERS.md) |
 | Protéger et chiffrer une copie du projet | [Protection et licence](docs/PROTECTION_ET_LICENCE.md) |
+| Construire et signer chaque version possible | [Commandes par appareil, de A à Z](docs/COMMANDES_TOUS_APPAREILS.md) |
+| Préparer un paquet de distribution séparé | [Distribution et protection du code](docs/DISTRIBUTION_ET_PROTECTION.md) |
 | Résoudre une erreur | [Dépannage](docs/DEPANNAGE.md) |
 | Comprendre les données et la confidentialité | [Confidentialité](docs/CONFIDENTIALITE.md) · [Capacités détaillées](docs/ARCHITECTURE_ET_CAPACITES.md) · [Vieillissement et fiabilité](docs/VIEILLISSEMENT_ET_FIABILITE.md) |
 | Comprendre le code et le tester | [Structure du projet](docs/STRUCTURE.md) · [Tests](docs/TESTS.md) |
@@ -31,6 +35,8 @@
 | iPhone et iPad, iOS/iPadOS 15+ | Projet Swift ; IPA 0.6.1 de test **non signé** compilé sur GitHub Actions. | Signature, installation et essais sur un appareil physique. L'IPA non signé n'est pas une version App Store. |
 | Linux | Application Python et paquet Debian 0.6.1 de test dans `dist/`, construit en conteneur. Les anciens paquets restent conservés. | Comportement sur les distributions et matériels réels. |
 | macOS | Application Python et script de démarrage pour Mac Intel ou Apple Silicon. | Essais sur de vrais Mac ; aucun installateur signé n'est fourni. |
+| Xbox | Nouveau prototype UWP x64 : lecture limitée de la famille système et, si exposée, de la charge. Les instructions de compilation sont fournies. | Compilation, signature, mode développeur Xbox et essai réel à vérifier. Ce n'est pas la version bureau complète. |
+| Nintendo Switch, PlayStation | Démarches officielles et limites documentées. | Pas de projet natif, SDK, paquet ni commande de compilation DeviceAtlas disponibles ici. |
 
 Les projets mobiles ne contiennent pas toutes les fonctions de la version ordinateur. Les captures de charge, mémoire ou stockage ne testent pas l'intégrité physique de ces composants.
 
@@ -39,6 +45,7 @@ Les projets mobiles ne contiennent pas toutes les fonctions de la version ordina
 - **Diagnostic de bureau** : lit les informations système accessibles ; affiche leurs sources et les données indisponibles. Certains disques exposent des indicateurs SMART si `smartctl` est déjà installé et autorisé.
 - **Batterie** : distingue la charge actuelle de la capacité maximale. Sous Windows, plusieurs sources peuvent être interrogées ; les données restent absentes si le matériel ou le système ne les fournit pas. Une tendance de capacité peut être calculée seulement avec un historique local suffisant et comparable ; ce n'est pas une date de panne garantie.
 - **Sécurité Windows** : présente les informations accessibles de Microsoft Defender, en distinguant les détections historiques des menaces signalées actives. L'analyse complète et le traitement demandent les droits nécessaires et une confirmation. Le traitement concerne toutes les menaces actives connues de Defender au moment de l'action.
+- **Diagnostic approfondi Windows** : option décochée par défaut, avec avertissement et confirmation. Relevé en lecture seule des codes d'erreur de périphériques et de l'état des disques communiqués par Windows. Ne contourne pas et ne désactive pas les protections ; ce n'est pas une analyse antivirus complète.
 - **Réparation** : 219 fiches de situations avec recherche, catégories, filtres par type d'appareil, vérifications et pistes d'action. Elles ne couvrent pas chaque marque ou modèle. Exemple : un écran en plusieurs morceaux nécessite généralement le remplacement du module ; le guide ne recommande pas de le recoller.
 - **Fiabilité et vieillissement** : estimation de durée de vie globale indisponible si elle ne peut pas être justifiée ; projection de capacité à 80 % possible sur ordinateur sous conditions strictes, accompagnée d'un indicateur qualitatif coloré. Des scénarios facultatifs sont clairement séparés des mesures. [Méthode et limites](docs/VIEILLISSEMENT_ET_FIABILITE.md).
 - **Rapports** : export JSON et impression/PDF via navigateur sur ordinateur ; partage texte explicite sur mobile. L'historique est facultatif et désactivé au départ sur les plateformes.
@@ -56,7 +63,9 @@ Pour la version Android, ouvrez plutôt le [guide Android](docs/ANDROID.md). Un 
 
 ## Ajouter les fichiers que vous avez compilés
 
-**Attention :** les anciens APK et EXE présents à la racine, l'IPA conservé dans `fichiers/` et les anciens artefacts 0.6 sont antérieurs à la licence intégrée dans les sources 0.6.1. Les nouveaux APK, EXE et IPA 0.6.1 ci-dessous et le DEB 0.6.1 dans `dist/` incluent les conditions. Vérifiez chaque fichier avant diffusion.
+**Attention :** les anciens APK et EXE présents à la racine, l'IPA conservé dans `fichiers/` et les anciens artefacts 0.6 sont antérieurs à la licence intégrée dans les sources 0.6.1. Les APK, EXE et IPA 0.6.1 ci-dessous et le DEB 0.6.1 dans `dist/` incluent les conditions, mais n'incluent pas les nouveautés 0.6.2. Vérifiez chaque fichier avant diffusion.
+
+Ne rendez pas public ce dépôt de sources si vous souhaitez garder le code privé. Les exécutables peuvent eux aussi contenir des parties lisibles : le paquet de distribution ne garantit ni secret ni impossibilité de modification. [Protection du code et des archives](docs/DISTRIBUTION_ET_PROTECTION.md).
 
 Les dossiers de [`fichiers/`](fichiers/README.md) expliquent où retrouver chaque type de fichier. Pour rendre des binaires téléchargeables, la méthode recommandée est de les ajouter à une **release GitHub** après vérification. Le [guide pas à pas](docs/AJOUTER_FICHIERS.md) explique quoi ajouter et comment conserver la visibilité privée du dépôt.
 
@@ -80,6 +89,7 @@ node tests/test_repair_ui.cjs
 node tests/test_mobile_ui.cjs
 node tests/test_lifetime_ui.cjs
 node tests/test_desktop_lifetime_ui.cjs
+node tests/test_deep_scan_ui.cjs
 ```
 
 Les tests d'interface utilisent un DOM simulé. Ils ne remplacent pas une installation sur appareil réel. Les compilations manuelles sur GitHub sont décrites dans le [guide des tests](docs/TESTS.md) et peuvent consommer le quota Actions d'un dépôt privé.

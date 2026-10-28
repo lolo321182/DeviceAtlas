@@ -31,6 +31,8 @@ py -3 .\prepare_gradle_wrapper.py
 
 Le wrapper Gradle officiel est fourni dans le projet ; le script vérifie son empreinte SHA-256 et, s'il manque, peut le télécharger depuis le dépôt officiel. Ne lancez pas un fichier dont la vérification échoue. Le premier build peut télécharger Gradle et des dépendances.
 
+Pour un APK release avec obfuscation R8, un AAB, puis leur signature avec votre propre clé, suivez les [commandes détaillées](COMMANDES_TOUS_APPAREILS.md#android--apk-release-et-aab). Les fichiers HTML, JavaScript et fiches inclus restent lisibles. Conservez votre clé de signature hors du dépôt.
+
 Si le résultat est `BUILD SUCCESSFUL`, l'APK est généralement ici :
 
 ```text

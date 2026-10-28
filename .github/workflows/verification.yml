@@ -2,6 +2,9 @@ name: Vérifier les tests DeviceAtlas
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'atlas/__init__.py'
 
 permissions:
   contents: read
@@ -28,6 +31,8 @@ jobs:
         run: node tests/test_lifetime_ui.cjs
       - name: Affichage de la fiabilité sur ordinateur
         run: node tests/test_desktop_lifetime_ui.cjs
+      - name: Consentement du diagnostic approfondi
+        run: node tests/test_deep_scan_ui.cjs
 
   coffre_windows:
     name: Vérifier le coffre 7-Zip sur Windows
@@ -48,3 +53,5 @@ jobs:
           $sevenZipDir | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
       - name: Tester le chiffrement et la restauration
         run: python -m unittest discover -s tests -p test_coffre.py -v
+      - name: Lire l'état réellement accessible sur Windows
+        run: python -c "from atlas.model import create_report; from atlas.deep_scan import collect_deep_windows; r=create_report(); collect_deep_windows(r); assert r['sections'][0]['key']=='deep_windows'; print('Lecture Windows terminée; données inaccessibles signalées si nécessaire.')"

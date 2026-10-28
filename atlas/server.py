@@ -89,7 +89,10 @@ class Handler(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
         try:
             if path == "/api/scan":
-                if not self.server.scans.start(): return self.send_json(409, {"error": "Une analyse est déjà en cours."})
+                extended = data.get("extended", False)
+                if not isinstance(extended, bool): return self.send_json(400, {"error": "Option d'analyse invalide."})
+                if extended and data.get("consent") is not True: return self.send_json(400, {"error": "Confirmez l'avertissement avant l'analyse approfondie."})
+                if not self.server.scans.start(extended=extended): return self.send_json(409, {"error": "Une analyse est déjà en cours."})
                 return self.send_json(202, {"started": True})
             if path == "/api/security/start":
                 if data.get("kind") not in ("fullscan", "remediate"): return self.send_json(400, {"error": "Action inconnue."})

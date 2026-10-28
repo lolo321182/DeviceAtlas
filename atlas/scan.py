@@ -7,6 +7,7 @@ from .model import create_report, interpret, section
 from .advanced import collect_windows_details, collect_security
 from .projection import project_battery
 from .lifetime import summarize_lifetime
+from .deep_scan import collect_deep_windows
 
 
 class ScanManager:
@@ -24,14 +25,14 @@ class ScanManager:
             self.state["progress"] = progress
             self.state["logs"].append({"time": time.strftime("%H:%M:%S"), "message": message})
 
-    def start(self):
+    def start(self, extended=False):
         with self.lock:
             if self.state["status"] == "running": return False
             self.state = {"status": "running", "progress": 0, "logs": [], "report": None}
-            threading.Thread(target=self._run, daemon=True).start()
+            threading.Thread(target=self._run, args=(extended,), daemon=True).start()
             return True
 
-    def _run(self):
+    def _run(self, extended=False):
         report = create_report()
         steps = [
             ("Lecture des informations du système", collect_system, "system", "Système"),
@@ -42,6 +43,8 @@ class ScanManager:
             ("Lecture de l'inventaire matériel et système", collect_windows_details, "inventory", "Inventaire"),
             ("Lecture de l'état antivirus et des détections connues", collect_security, "security", "Sécurité antivirus"),
         ]
+        if extended:
+            steps.append(("Lecture approfondie autorisée des périphériques et disques", collect_deep_windows, "deep_windows", "Diagnostic approfondi"))
         try:
             for i, (title, operation, key, label) in enumerate(steps):
                 self.log(title + "…", int(i * 80 / len(steps)))

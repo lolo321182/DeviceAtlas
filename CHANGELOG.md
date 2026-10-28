@@ -46,3 +46,11 @@ Les versions ci-dessous décrivent le développement observé, pas des versions 
 ## 0.1 — base
 
 - Serveur local, diagnostic, interface en français, rapports et historique facultatif.
+# 0.6.2 — protection et autres plateformes
+
+- Option Windows facultative, avec confirmation, pour lire les erreurs de périphériques et l'état des disques accessibles. Ne contourne pas les protections et n'est pas un antivirus.
+- Android release : réduction et obfuscation du code natif avec R8 ; l'interface et les fiches incluses restent lisibles. Paquets à signer avant installation ou publication.
+- Préparation d'un ZIP de distribution contenant un fichier choisi, la licence et une empreinte, sans suppression ni écrasement.
+- Prototype UWP Xbox en lecture limitée, à compiler, signer et tester ; aucun accès garanti au matériel interne de la console.
+- Instructions détaillées de compilation, limites Switch et PlayStation et distinction entre dépôt privé et distribution.
+

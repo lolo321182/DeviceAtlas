@@ -1,4 +1,4 @@
-# DeviceAtlas mobile — version source 0.6.1
+# DeviceAtlas mobile — version source 0.6.2
 
 Deux applications natives distinctes utilisent une interface et un répertoire communs :
 

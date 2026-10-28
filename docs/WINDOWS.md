@@ -28,6 +28,10 @@ Le projet ouvre un serveur sur `127.0.0.1` avec un port et un jeton de session. 
 
 Pour les opérations Defender, clic droit sur `Demarrer_DeviceAtlas_ADMIN.bat`, puis **Exécuter en tant qu'administrateur**. Acceptez l'invite de Windows uniquement si vous souhaitez ces droits. Sur la page principale, l'option d'analyse complète peut être décochée et une confirmation distincte est demandée avant le lancement.
 
+L'option **diagnostic matériel approfondi Windows** est distincte de Defender et décochée par défaut. Après confirmation, elle ajoute les codes d'erreur de périphériques et les états de disques déclarés. Les droits déjà accordés à DeviceAtlas sont utilisés, sans élévation automatique ni contournement. Certains éléments peuvent être absents. Les noms des périphériques peuvent apparaître dans le rapport : relisez-le avant partage.
+
+Pour compiler dans un nouveau dossier sans écraser un ancien EXE, suivez les [commandes complètes](COMMANDES_TOUS_APPAREILS.md). Le script historique ci-dessous peut utiliser le même chemin `dist/DeviceAtlas.exe` à chaque exécution.
+
 La section Sécurité distingue les **menaces actives** des **anciennes détections**. Le bouton de traitement demande une confirmation et appelle Microsoft Defender pour **toutes** les menaces actives qu'il connaît ; Defender peut mettre en quarantaine ou supprimer des fichiers selon son comportement. Actualisez ensuite le rapport et vérifiez l'historique dans Sécurité Windows. Le programme n'est pas son propre antivirus et n'analyse pas avec des antivirus tiers.
 
 L'analyse complète n'assure pas l'accès à chaque fichier : exclusions, archives, droits, données chiffrées et politiques du système peuvent limiter l'analyse. Une absence de détection ne garantit pas l'absence de menace. Voir [Sécurité Windows](SECURITE_WINDOWS.md).

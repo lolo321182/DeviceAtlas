@@ -2,6 +2,9 @@ name: Construire DeviceAtlas pour Android
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'atlas/__init__.py'
 
 permissions:
   contents: read
@@ -27,10 +30,22 @@ jobs:
       - name: Construire l'APK debug
         working-directory: mobile/android
         run: bash ./gradlew assembleDebug
+      - name: Construire les paquets release R8 non signés
+        working-directory: mobile/android
+        run: bash ./gradlew assembleRelease bundleRelease
       - name: Mettre l'APK debug à disposition
         uses: actions/upload-artifact@v6
         with:
           name: DeviceAtlas-Android-debug
           path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7
+      - name: Mettre les paquets release non signés à disposition
+        uses: actions/upload-artifact@v6
+        with:
+          name: DeviceAtlas-Android-release-non-signe
+          path: |
+            mobile/android/app/build/outputs/apk/release/app-release-unsigned.apk
+            mobile/android/app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: error
           retention-days: 7

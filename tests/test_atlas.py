@@ -124,6 +124,15 @@ class IntegrationTests(unittest.TestCase):
         self.assertEqual(self.request("/api/state", host="attacker.example")[0], 403)
         self.assertEqual(self.request("/api/state")[0], 200)
 
+    def test_deep_scan_requires_explicit_consent_and_valid_flag(self):
+        with patch.object(self.server.scans, "start", return_value=True) as start:
+            self.assertEqual(self.request("/api/scan", "POST", {"extended": True})[0], 400)
+            self.assertEqual(self.request("/api/scan", "POST", {"extended": True, "consent": "true"})[0], 400)
+            self.assertEqual(self.request("/api/scan", "POST", {"extended": "true", "consent": True})[0], 400)
+            start.assert_not_called()
+            self.assertEqual(self.request("/api/scan", "POST", {"extended": True, "consent": True})[0], 202)
+            start.assert_called_once_with(extended=True)
+
     def test_real_local_scan_without_history_then_opt_in(self):
         self.assertEqual(self.request("/api/scan", "POST")[0], 202)
         deadline = time.time() + 30

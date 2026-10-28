@@ -2,6 +2,9 @@ name: Compiler DeviceAtlas pour iPhone et iPad
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'atlas/__init__.py'
 
 permissions:
   contents: read

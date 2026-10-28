@@ -135,7 +135,9 @@ async function updateState() {
   } catch(e) {$("#scan-btn").disabled=false; showError(e.message); pollTimer=null;}
 }
 $("#scan-btn").addEventListener("click", async()=>{
-  try { $("#error").classList.add("hidden"); $("#scan-btn").disabled=true; await api("/api/scan","POST"); if(!pollTimer) updateState(); if(securityState.administrator && securityState.platform==="Windows" && $("#include-fullscan").checked) await beginSecurityAction("fullscan"); }
+  const extended=$("#include-deep-scan").checked;
+  if(extended && !window.confirm("Diagnostic approfondi : confirmez que vous êtes autorisé à examiner cet appareil. DeviceAtlas lit les erreurs de périphériques et l'état des disques accessibles. Cette lecture ne contourne ni ne désactive les protections et ne remplace pas un antivirus. Continuer ?")) return;
+  try { $("#error").classList.add("hidden"); $("#scan-btn").disabled=true; await api("/api/scan","POST",{extended,consent:extended}); if(!pollTimer) updateState(); if(securityState.administrator && securityState.platform==="Windows" && $("#include-fullscan").checked) await beginSecurityAction("fullscan"); }
   catch(e) {$("#scan-btn").disabled=false;showError(e.message);}
 });
 $("#expert-toggle").addEventListener("change",e=>{$("#expert-log").classList.toggle("hidden",!e.target.checked);$("#simple-log").classList.toggle("hidden",e.target.checked);});
@@ -144,6 +146,7 @@ function applySecurityControls() {
   const available=securityState.platform==="Windows" && securityState.administrator;
   const busy=["confirming","running"].includes(securityState.job);
   $("#admin-scan-option").classList.toggle("hidden",!available);
+  $("#deep-scan-option").classList.toggle("hidden",securityState.platform!=="Windows");
   $("#security-admin-status").textContent=securityState.platform!=="Windows"?"Module Defender disponible sur Windows uniquement":available?"Mode administrateur actif":"Mode standard — l'administrateur est requis pour les actions";
   $("#start-fullscan").disabled=!available||busy;
   const active=currentReport?.security?.threats_available && currentReport.security.threats.some(t=>t.active===true);

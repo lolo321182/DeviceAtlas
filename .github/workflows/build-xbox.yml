@@ -1,0 +1,30 @@
+name: Construire le prototype DeviceAtlas Xbox
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'atlas/__init__.py'
+
+permissions:
+  contents: read
+
+jobs:
+  xbox:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: microsoft/setup-msbuild@v2
+      - name: Compiler le prototype UWP x64 non signé
+        shell: pwsh
+        run: |
+          msbuild consoles/xbox/DeviceAtlasXbox.csproj /restore /p:Configuration=Debug /p:Platform=x64 /p:GenerateAppxPackageOnBuild=true /p:AppxBundle=Never /p:AppxPackageSigningEnabled=false /p:UapAppxPackageBuildMode=SideloadOnly /p:AppxPackageDir="$env:RUNNER_TEMP\DeviceAtlasXboxPackages\"
+          if ($LASTEXITCODE -ne 0) { throw 'Compilation Xbox UWP échouée.' }
+      - name: Mettre le paquet UWP non signé à disposition
+        uses: actions/upload-artifact@v6
+        with:
+          name: DeviceAtlas-Xbox-prototype-non-signe
+          path: ${{ runner.temp }}/DeviceAtlasXboxPackages/**/*.appx
+          if-no-files-found: error
+          retention-days: 7
