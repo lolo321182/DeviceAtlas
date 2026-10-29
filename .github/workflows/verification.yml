@@ -2,6 +2,7 @@ name: Vérifier les tests DeviceAtlas
 
 on:
   workflow_dispatch:
+  pull_request:
 
 permissions:
   contents: read
@@ -30,6 +31,10 @@ jobs:
         run: node tests/test_desktop_lifetime_ui.cjs
       - name: Consentement du diagnostic approfondi
         run: node tests/test_deep_scan_ui.cjs
+      - name: Actions de sécurité et actualisation
+        run: node tests/test_security_ui.cjs
+      - name: Choix de langue
+        run: node tests/test_i18n_ui.cjs
 
   coffre_windows:
     name: Vérifier le coffre 7-Zip sur Windows
@@ -52,3 +57,5 @@ jobs:
         run: python -m unittest discover -s tests -p test_coffre.py -v
       - name: Lire l'état réellement accessible sur Windows
         run: python -c "from atlas.model import create_report; from atlas.deep_scan import collect_deep_windows; r=create_report(); collect_deep_windows(r); assert r['sections'][0]['key']=='deep_windows'; print('Lecture Windows terminée; données inaccessibles signalées si nécessaire.')"
+      - name: Vérifier les actions Defender simulées sous Windows
+        run: python -m unittest discover -s tests -p test_security.py -v

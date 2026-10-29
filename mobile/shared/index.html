@@ -7,6 +7,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>DeviceAtlas mobile</title>
   <link rel="stylesheet" href="style.css">
+  <script defer src="i18n.js"></script>
   <script defer src="lifetime.js"></script>
   <script defer src="app.js"></script>
   <script defer src="repair_catalog.js"></script>
@@ -15,6 +16,8 @@
 <body>
 <header class="header"><div class="brand"><span class="brand-mark">✳</span><div>device<span>atlas</span><small>VERSION MOBILE · HORS LIGNE</small></div></div><span class="local-pill">● LOCAL</span></header>
 <main class="main">
+  <label class="language-control"><span>Langue</span><select id="language-select" aria-label="Langue"><option value="fr">Français</option><option value="en">English</option></select></label>
+  <p class="language-notice">Certaines descriptions techniques et fiches de réparation restent en français.</p>
   <div class="tabs" role="tablist" aria-label="Navigation">
     <button class="tab active" type="button" data-page="diagnostic" role="tab" aria-selected="true">Diagnostic</button>
     <button class="tab" type="button" data-page="repair" role="tab" aria-selected="false">Réparation</button>

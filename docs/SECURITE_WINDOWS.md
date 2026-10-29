@@ -8,7 +8,9 @@ L'état `IsActive` du rapport `Get-MpThreat` est distinct de l'historique de `Ge
 
 En mode administrateur Windows, la case permettant de lancer une analyse complète est proposée et précochée sur l'accueil. Après un clic et une confirmation native, l'application exécute `Start-MpScan -ScanType FullScan` dans un processus PowerShell séparé, avec une commande constante et sans argument libre. L'interface ne présente pas de pourcentage inventé. Le retour sans erreur de la commande est signalé comme tel; l'utilisateur doit actualiser le rapport et vérifier la fin de l'analyse dans Sécurité Windows. La fermeture de l'interface ne garantit pas l'annulation de l'analyse.
 
-Le bouton de traitement appelle `Remove-MpThreat` après confirmation native. Avant l'appel, DeviceAtlas relit les menaces : s'il n'obtient pas la liste ou si aucune n'est explicitement active, il n'exécute rien. Cette commande s'applique à **toutes les menaces actives**, peut modifier des fichiers et n'est pas une désinstallation ciblée d'un seul programme. Son retour sans erreur ne garantit pas la résolution de chaque détection; vérifier l'historique Defender après actualisation.
+Le rapport Defender est actualisé à l'ouverture de l'onglet de sécurité ou avec « Actualiser le rapport », sans lancer une nouvelle analyse du matériel. Une ancienne détection, une menace déjà en quarantaine et une menace active sont distinctes.
+
+Le bouton de traitement fonctionne également lorsque DeviceAtlas n'est pas lancé en administrateur. Après confirmation native, Windows demande alors l'autorisation administrateur (UAC). Si elle est accordée, le processus élevé exécute la commande fixe `Remove-MpThreat`; si elle est refusée, aucun traitement n'est lancé. Si DeviceAtlas est déjà élevé, la même commande est exécutée directement. L'accès au bouton ne dépend pas d'un ancien rapport ou de la lecture de la liste des menaces : Defender détermine lui-même les menaces actives à traiter. La commande s'applique à **toutes les menaces actives** connues de Defender, peut modifier des fichiers et n'est pas une action ciblée sur un seul programme. Son retour sans erreur ne garantit pas qu'un fichier particulier a été supprimé ni que chaque détection a été résolue. Le rapport est actualisé après l'action; vérifiez également l'historique de protection de Sécurité Windows.
 
 ## Limites de couverture
 
@@ -18,7 +20,7 @@ Une analyse complète peut durer plusieurs heures, voire davantage selon la quan
 
 ## Validation nécessaire sur matériel réel
 
-La logique de sélection, l'échec fermé, l'absence de chemins dans le rapport et les confirmations sont testés avec des réponses simulées. Cette version n'a pas été exécutée sur Windows; tester sur un PC Windows 10/11 de test, puis avec plusieurs configurations Defender et un logiciel antivirus tiers. Une confirmation ne doit pas être interprétée comme un résultat de scan réussi. Pour valider les détections en toute sécurité, utiliser uniquement des fichiers de test antivirus fournis et documentés par l'éditeur de l'antivirus; ne jamais installer un vrai malware.
+L'absence de chemins dans le rapport, les confirmations, le refus UAC et les résultats de commande sont testés avec des réponses simulées. Cette modification n'a pas été exécutée sur Windows; tester sur un PC Windows 10/11 de test, puis avec plusieurs configurations Defender et un logiciel antivirus tiers. Une confirmation ne doit pas être interprétée comme un résultat de scan réussi. Pour valider les détections en toute sécurité, utiliser uniquement des fichiers de test antivirus fournis et documentés par l'éditeur de l'antivirus; ne jamais installer un vrai malware.
 
 ## Références officielles
 

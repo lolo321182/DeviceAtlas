@@ -7,7 +7,7 @@ import secrets
 from urllib.parse import urlsplit
 from .scan import ScanManager
 from .store import HistoryStore
-from .security import SecurityManager
+from .security import SecurityManager, security_snapshot
 
 
 FRONTEND = Path(__file__).resolve().parent.parent / "frontend"
@@ -54,6 +54,7 @@ class Handler(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
         files = {"/": ("index.html", "text/html; charset=utf-8"),
                  "/app.js": ("app.js", "text/javascript; charset=utf-8"),
+                 "/i18n.js": ("i18n.js", "text/javascript; charset=utf-8"),
                  "/lifetime.js": ("lifetime.js", "text/javascript; charset=utf-8"),
                  "/conditions.txt": ("conditions.txt", "text/plain; charset=utf-8"),
                  "/repair_catalog.js": ("repair_catalog.js", "text/javascript; charset=utf-8"),
@@ -69,6 +70,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if path == "/api/state": return self.send_json(200, self.server.scans.snapshot())
             if path == "/api/security/state": return self.send_json(200, self.server.security.snapshot())
+            if path == "/api/security/report": return self.send_json(200, security_snapshot())
             if path == "/api/history": return self.send_json(200, {"enabled": self.server.store.enabled(), "reports": self.server.store.list()})
         except Exception:
             return self.send_json(500, {"error": "Données locales indisponibles."})
@@ -96,7 +98,9 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_json(202, {"started": True})
             if path == "/api/security/start":
                 if data.get("kind") not in ("fullscan", "remediate"): return self.send_json(400, {"error": "Action inconnue."})
-                ok, message = self.server.security.start(data["kind"])
+                language = data.get("language", "fr")
+                if language not in ("fr", "en"): return self.send_json(400, {"error": "Langue non prise en charge."})
+                ok, message = self.server.security.start(data["kind"], language)
                 if not ok: return self.send_json(409, {"error": message})
                 return self.send_json(202, {"started": True, "message": message})
             if path == "/api/history/settings":

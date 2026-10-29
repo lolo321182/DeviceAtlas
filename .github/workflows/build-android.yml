@@ -2,6 +2,11 @@ name: Construire DeviceAtlas pour Android
 
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'mobile/**'
+      - 'frontend/i18n.js'
+      - '.github/workflows/build-android.yml'
 
 permissions:
   contents: read
