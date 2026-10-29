@@ -2,6 +2,7 @@
 from __future__ import annotations
 import copy
 import ctypes
+import base64
 from datetime import datetime, timezone
 import json
 import platform
@@ -56,6 +57,35 @@ def flag(value):
 
 def utc_now():
     return datetime.now(timezone.utc).isoformat()
+
+
+# Fixed Defender command. No file name, threat name, or other client input is
+# passed to it; Defender selects its active threats. Success means only that
+# the command returned without error, not that any specific file was removed.
+REMEDIATION_SCRIPT = (
+    "$ErrorActionPreference='Stop';try { "
+    "Remove-MpThreat -ErrorAction Stop; exit 0 "
+    "} catch { exit 21 }"
+)
+
+
+def remediation_command(already_elevated):
+    """Return a fixed command; Windows asks for elevation when it is needed."""
+    encoded = base64.b64encode(REMEDIATION_SCRIPT.encode("utf-16le")).decode("ascii")
+    if already_elevated:
+        return ["powershell.exe", "-NoProfile", "-NonInteractive", "-EncodedCommand", encoded]
+    # Start-Process waits for the elevated child and propagates its exit code.
+    # 122 is reserved for a cancelled/denied UAC prompt. No shell=True or
+    # untrusted arguments are involved.
+    wrapper = (
+        "$ErrorActionPreference='Stop';try { "
+        "$exe=Join-Path $env:SystemRoot 'System32\\WindowsPowerShell\\v1.0\\powershell.exe'; "
+        "$p=Start-Process -FilePath $exe -Verb RunAs -WindowStyle Hidden -Wait -PassThru "
+        "-ArgumentList @('-NoProfile','-NonInteractive','-EncodedCommand','" + encoded + "') -ErrorAction Stop; "
+        "if ($null -eq $p) { exit 21 }; exit $p.ExitCode "
+        "} catch { if ($_.Exception.NativeErrorCode -eq 1223) { exit 122 }; exit 21 }"
+    )
+    return ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", wrapper]
 
 
 def security_snapshot():
@@ -130,17 +160,18 @@ class SecurityManager:
     def snapshot(self):
         with self.lock: return copy.deepcopy(self.state)
 
-    def start(self, kind):
+    def start(self, kind, language="fr"):
         if kind not in ("fullscan", "remediate"): return False, "Action inconnue."
+        if language not in ("fr", "en"): return False, "Langue non prise en charge."
         if not is_windows(): return False, "Cette action nécessite Windows et Microsoft Defender."
-        if not elevated(): return False, "Relancez DeviceAtlas en tant qu'administrateur pour cette action."
+        if kind == "fullscan" and not elevated(): return False, "Relancez DeviceAtlas en tant qu'administrateur pour cette action."
         with self.lock:
             if self.state["job"] in ("confirming", "running"): return False, "Une action antivirus est déjà en cours."
             self.state.update({"job": "confirming", "kind": kind, "message": "En attente de confirmation dans la fenêtre Windows.", "last_result": None, "finished_at": None})
-        threading.Thread(target=self._run, args=(kind,), daemon=True).start()
+        threading.Thread(target=self._run, args=(kind, language), daemon=True).start()
         return True, "Une confirmation Windows est demandée."
 
-    def _run(self, kind):
+    def _run(self, kind, language="fr"):
         try:
             if kind == "fullscan":
                 title = "DeviceAtlas — Analyse complète Defender"
@@ -154,26 +185,31 @@ class SecurityManager:
                     "Des fichiers ou programmes peuvent être mis en quarantaine ou supprimés. "
                     "Cette action concerne toutes les menaces actives, pas uniquement celle sélectionnée.\n\n"
                     "Voulez-vous continuer ?")
+            if language == "en":
+                if kind == "fullscan":
+                    title = "DeviceAtlas — Defender full scan"
+                    message = ("Start a full Microsoft Defender scan?\n\n"
+                        "It can take hours. Defender exclusions and settings still apply. "
+                        "Defender may quarantine or automatically treat files according to its settings.\n\nContinue?")
+                else:
+                    title = "DeviceAtlas — Treat active threats"
+                    message = ("Ask Microsoft Defender to treat ALL active threats it knows about?\n\n"
+                        "Files or programs may be quarantined or removed. This affects all active threats, "
+                        "not just a selected item. Windows may request administrator approval.\n\nContinue?")
             if not native_confirmation(title, message):
                 self._finish("cancelled", "Action annulée par l'utilisateur.")
                 return
-            if kind == "remediate":
-                info = security_snapshot()
-                if not info["threats_available"]:
-                    self._finish("error", "Menaces actives impossibles à vérifier; aucune commande de traitement n'a été lancée.")
-                    return
-                if not any(t["active"] is True for t in info["threats"]):
-                    self._finish("error", "Aucune menace explicitement active n'a été signalée par Defender; aucune commande de traitement n'a été lancée.")
-                    return
-            with self.lock: self.state.update({"job": "running", "message": "Commande Defender en cours; aucun pourcentage fiable n'est disponible."})
-            ps = ("$ErrorActionPreference='Stop';try { " +
-                  ("Start-MpScan -ScanType FullScan" if kind == "fullscan" else "Remove-MpThreat") +
-                  " -ErrorAction Stop; exit 0 } catch { exit 1 }")
+            with self.lock: self.state.update({"job": "running", "message": "Commande Defender en cours; acceptez la demande administrateur Windows si elle apparaît."})
+            ps = "$ErrorActionPreference='Stop';try { Start-MpScan -ScanType FullScan -ErrorAction Stop; exit 0 } catch { exit 1 }"
+            command_line = (["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", ps]
+                            if kind == "fullscan" else remediation_command(elevated()))
             flags = getattr(subprocess, "CREATE_NO_WINDOW", 0) if is_windows() else 0
-            proc = subprocess.Popen(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", ps],
+            proc = subprocess.Popen(command_line,
                                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=flags)
             rc = proc.wait()  # Can take hours. Never claim cancellation by killing the UI.
-            if rc:
+            if kind == "remediate" and rc == 122:
+                self._finish("cancelled", "La demande administrateur Windows a été annulée ou refusée; aucun traitement n'a été lancé.")
+            elif rc:
                 self._finish("error", "La commande Defender a échoué ou a été interrompue. Consultez Sécurité Windows pour les détails.")
             elif kind == "fullscan":
                 self._finish("complete", "La commande d'analyse complète est revenue sans erreur. Actualisez le rapport et vérifiez la fin de l'analyse dans Sécurité Windows.")

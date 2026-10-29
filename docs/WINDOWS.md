@@ -28,7 +28,7 @@ Le projet ouvre un serveur sur `127.0.0.1` avec un port et un jeton de session. 
 
 ## Mode administrateur et antivirus
 
-Pour les opérations Defender, clic droit sur `Demarrer_DeviceAtlas_ADMIN.bat`, puis **Exécuter en tant qu'administrateur**. Acceptez l'invite de Windows uniquement si vous souhaitez ces droits. Sur la page principale, l'option d'analyse complète peut être décochée et une confirmation distincte est demandée avant le lancement.
+Pour l'analyse complète Defender, faites un clic droit sur `Demarrer_DeviceAtlas_ADMIN.bat`, puis **Exécuter en tant qu'administrateur**. Sur la page principale, l'option d'analyse complète peut être décochée et une confirmation distincte est demandée avant le lancement. Pour traiter les menaces, il est aussi possible de démarrer normalement : après confirmation, Windows demande une autorisation administrateur pour cette action.
 
 L'option **diagnostic matériel approfondi Windows** est distincte de Defender et décochée par défaut. Après confirmation, elle ajoute les codes d'erreur de périphériques et les états de disques déclarés. Les droits déjà accordés à DeviceAtlas sont utilisés, sans élévation automatique ni contournement. Certains éléments peuvent être absents. Les noms des périphériques peuvent apparaître dans le rapport : relisez-le avant partage.
 

@@ -59,7 +59,12 @@ struct AtlasView: UIViewRepresentable {
         func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
             guard message.name == "atlas", message.frameInfo.isMainFrame, message.webView === webView,
                   let body = message.body as? [String: Any], let action = body["action"] as? String else { return }
-            if action == "snapshot" {
+            if action == "language_get" {
+                let value = UserDefaults.standard.string(forKey: "deviceatlas.language") == "en" ? "en" : "fr"
+                webView?.evaluateJavaScript("window.AtlasI18n.setLanguage('\(value)', false);", completionHandler: nil)
+            } else if action == "language_set", let language = body["language"] as? String, ["fr", "en"].contains(language) {
+                UserDefaults.standard.set(language, forKey: "deviceatlas.language")
+            } else if action == "snapshot" {
                 let report = makeSnapshot()
                 saveSnapshotIfEnabled(report)
                 guard let data = try? JSONSerialization.data(withJSONObject: report), let json = String(data: data, encoding: .utf8) else { return }

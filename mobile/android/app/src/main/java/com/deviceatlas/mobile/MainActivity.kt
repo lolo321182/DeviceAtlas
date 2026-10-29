@@ -131,6 +131,13 @@ class MainActivity : Activity() {
     }
 
     inner class AtlasBridge {
+        @JavascriptInterface fun getLanguage(): String =
+            getSharedPreferences("deviceatlas_settings", Context.MODE_PRIVATE).getString("language", "fr") ?: "fr"
+        @JavascriptInterface fun setLanguage(language: String) {
+            if (language == "fr" || language == "en") {
+                getSharedPreferences("deviceatlas_settings", Context.MODE_PRIVATE).edit().putString("language", language).apply()
+            }
+        }
         @JavascriptInterface fun snapshot(): String = try {
             val report = deviceSnapshot()
             synchronized(historyLock) {

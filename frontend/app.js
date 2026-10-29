@@ -1,4 +1,5 @@
 "use strict";
+function confirmLocalized(message) { return window.confirm(window.AtlasI18n?.t(message) || message); }
 const fragmentToken = new URLSearchParams(window.location.hash.slice(1)).get("token");
 let token = "";
 try {
@@ -13,6 +14,7 @@ const $$ = (sel) => Array.from(document.querySelectorAll(sel));
 const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let currentReport = null, pollTimer = null, lastHistory = [], securityPollTimer = null, hardwareRunning = false;
 let securityState = {platform:"",administrator:false,job:"idle",loaded:false};
+let liveSecurity = null, securityReportPromise = null, securityActionRequested = false;
 const labels = {overview:"VUE D'ENSEMBLE", components:"COMPOSANTS", security:"SÉCURITÉ ET VIRUS", history:"HISTORIQUE", repair:"AIDE À LA RÉPARATION", privacy:"CONFIDENTIALITÉ"};
 
 async function api(path, method="GET", payload=null) {
@@ -32,6 +34,7 @@ function go(page) {
   $$(".nav-item").forEach(el => {const active=el.dataset.page===page;el.classList.toggle("active",active); if(active) el.setAttribute("aria-current","page"); else el.removeAttribute("aria-current");});
   $("#crumb").textContent=labels[page]; window.scrollTo({top:0,behavior:"smooth"});
   if (page === "history") refreshHistory();
+  if (page === "security" && !liveSecurity && !securityReportPromise) refreshSecurityReport();
 }
 $$('[data-page]').forEach(el=>el.addEventListener("click",()=>go(el.dataset.page)));
 $$('[data-go]').forEach(el=>el.addEventListener("click",()=>go(el.dataset.go)));
@@ -92,7 +95,7 @@ function renderReport(report) {
     return `<article class="panel component"><div class="panel-heading"><h2>${escapeHtml(s.title)}</h2><span class="component-status ${escapeHtml(s.status)}">${escapeHtml(statuses[s.status] || "Non évalué")}</span></div><p class="component-description">${escapeHtml(s.description)}</p>${list}${notes}</article>`;
   }).join("");
   $("#export-json").disabled=false; $("#export-pdf").disabled=false;
-  renderSecurity(report.security);
+  renderSecurity(liveSecurity || report.security);
   renderPrint(report);
 }
 function renderSecurity(data) {
@@ -136,21 +139,35 @@ async function updateState() {
 }
 $("#scan-btn").addEventListener("click", async()=>{
   const extended=$("#include-deep-scan").checked;
-  if(extended && !window.confirm("Diagnostic approfondi : confirmez que vous êtes autorisé à examiner cet appareil. DeviceAtlas lit les erreurs de périphériques et l'état des disques accessibles. Cette lecture ne contourne ni ne désactive les protections et ne remplace pas un antivirus. Continuer ?")) return;
+  if(extended && !confirmLocalized("Diagnostic approfondi : confirmez que vous êtes autorisé à examiner cet appareil. DeviceAtlas lit les erreurs de périphériques et l'état des disques accessibles. Cette lecture ne contourne ni ne désactive les protections et ne remplace pas un antivirus. Continuer ?")) return;
   try { $("#error").classList.add("hidden"); $("#scan-btn").disabled=true; await api("/api/scan","POST",{extended,consent:extended}); if(!pollTimer) updateState(); if(securityState.administrator && securityState.platform==="Windows" && $("#include-fullscan").checked) await beginSecurityAction("fullscan"); }
   catch(e) {$("#scan-btn").disabled=false;showError(e.message);}
 });
 $("#expert-toggle").addEventListener("change",e=>{$("#expert-log").classList.toggle("hidden",!e.target.checked);$("#simple-log").classList.toggle("hidden",e.target.checked);});
 
 function applySecurityControls() {
-  const available=securityState.platform==="Windows" && securityState.administrator;
+  const windows=securityState.loaded && securityState.platform==="Windows";
+  const available=windows && securityState.administrator;
   const busy=["confirming","running"].includes(securityState.job);
   $("#admin-scan-option").classList.toggle("hidden",!available);
   $("#deep-scan-option").classList.toggle("hidden",securityState.platform!=="Windows");
-  $("#security-admin-status").textContent=securityState.platform!=="Windows"?"Module Defender disponible sur Windows uniquement":available?"Mode administrateur actif":"Mode standard — l'administrateur est requis pour les actions";
+  $("#security-admin-status").textContent=!securityState.loaded?"Vérification du mode d'exécution…":!windows?"Module Defender disponible sur Windows uniquement":available?"Mode administrateur actif":"Mode standard — Windows demandera l'autorisation pour traiter les menaces";
   $("#start-fullscan").disabled=!available||busy;
-  const active=currentReport?.security?.threats_available && currentReport.security.threats.some(t=>t.active===true);
-  $("#remediate-threats").disabled=!available||busy||!active;
+  // A report can be stale or unreadable without elevation. The confirmed
+  // command lets Defender decide which of its active threats to treat.
+  $("#remediate-threats").disabled=!windows||busy;
+}
+async function refreshSecurityReport() {
+  if(securityReportPromise) await securityReportPromise.catch(()=>{});
+  $("#security-report-status").textContent="Actualisation des données Defender…";
+  const pending=api("/api/security/report"); securityReportPromise=pending;
+  try {
+    liveSecurity=await pending;
+    renderSecurity(liveSecurity);
+    $("#security-report-status").textContent="Données Defender actualisées. Les détections passées et les menaces actives sont distinctes.";
+  } catch(e) {
+    $("#security-report-status").textContent="Impossible d'actualiser les données Defender : "+e.message;
+  } finally { if(securityReportPromise===pending) securityReportPromise=null; }
 }
 async function refreshSecurityState() {
   try {
@@ -159,16 +176,19 @@ async function refreshSecurityState() {
     $("#security-job").textContent=securityState.message;
     applySecurityControls();
     if(["confirming","running"].includes(securityState.job)) securityPollTimer=window.setTimeout(refreshSecurityState,1500);
-    else securityPollTimer=null;
+    else {
+      securityPollTimer=null;
+      if(securityActionRequested && securityState.job!=="idle") {securityActionRequested=false; refreshSecurityReport();}
+    }
   } catch(e){securityPollTimer=null;securityState.loaded=true;$("#scan-btn").disabled=hardwareRunning;$("#security-job").textContent="État antivirus indisponible : "+e.message;}
 }
 async function beginSecurityAction(kind) {
-  try {await api("/api/security/start","POST",{kind});toast("Confirmez l'action dans la fenêtre Windows.");if(!securityPollTimer)await refreshSecurityState();}
+  try {await api("/api/security/start","POST",{kind,language:window.AtlasI18n?.language() || "fr"});securityActionRequested=true;toast("Confirmez l'action dans la fenêtre Windows.");if(!securityPollTimer)await refreshSecurityState();}
   catch(e){toast(e.message);}
 }
 $("#start-fullscan").addEventListener("click",()=>beginSecurityAction("fullscan"));
 $("#remediate-threats").addEventListener("click",()=>beginSecurityAction("remediate"));
-$("#refresh-security").addEventListener("click",async()=>{try{await api("/api/scan","POST");toast("Actualisation du rapport en cours.");if(!pollTimer)updateState();}catch(e){toast(e.message);}});
+$("#refresh-security").addEventListener("click",refreshSecurityReport);
 
 async function refreshHistory() {
   try {
@@ -183,9 +203,9 @@ async function refreshHistory() {
   } catch(e) {toast("Historique indisponible : "+e.message);}
 }
 $("#history-toggle").addEventListener("change",async e=>{const desired=e.target.checked;try {await api("/api/history/settings","POST",{enabled:desired});await refreshHistory();toast(desired?"Historique local activé pour les prochaines analyses.":"Enregistrement local désactivé.");}catch(err){e.target.checked=!desired;toast(err.message);}});
-$("#battery-replaced").addEventListener("click",async()=>{if(!window.confirm("Commencer une nouvelle période de batterie ? Les anciens rapports seront conservés."))return;try{await api("/api/history/battery-replaced","POST",{confirm:true});if(currentReport){currentReport.battery_projection={status:"indisponible",message:"Nouvelle période de batterie déclarée : lancez une analyse puis réunissez des relevés comparables.",limitations:"Les anciens rapports sont conservés."};currentReport.battery_continuity_confirmed=false;if(currentReport.lifetime_review?.battery)currentReport.lifetime_review.battery.projection=currentReport.battery_projection;renderReport(currentReport);}toast("Nouvelle période créée. Relancez une analyse.");}catch(e){toast(e.message);}});
-$("#battery-confirm").addEventListener("click",async()=>{if(!window.confirm("Confirmez-vous que tous les relevés de cette période concernent la même batterie ?"))return;try{await api("/api/history/battery-continuity","POST",{confirm:true});toast("Continuité déclarée. Relancez une analyse pour évaluer la tendance.");}catch(e){toast(e.message);}});
-$("#clear-history").addEventListener("click",async()=>{if(!window.confirm("Effacer toutes les analyses enregistrées localement ? Cette action est définitive."))return;try{await api("/api/history/clear","POST",{confirm:true});await refreshHistory();toast("Historique effacé.");}catch(e){toast(e.message);}});
+$("#battery-replaced").addEventListener("click",async()=>{if(!confirmLocalized("Commencer une nouvelle période de batterie ? Les anciens rapports seront conservés."))return;try{await api("/api/history/battery-replaced","POST",{confirm:true});if(currentReport){currentReport.battery_projection={status:"indisponible",message:"Nouvelle période de batterie déclarée : lancez une analyse puis réunissez des relevés comparables.",limitations:"Les anciens rapports sont conservés."};currentReport.battery_continuity_confirmed=false;if(currentReport.lifetime_review?.battery)currentReport.lifetime_review.battery.projection=currentReport.battery_projection;renderReport(currentReport);}toast("Nouvelle période créée. Relancez une analyse.");}catch(e){toast(e.message);}});
+$("#battery-confirm").addEventListener("click",async()=>{if(!confirmLocalized("Confirmez-vous que tous les relevés de cette période concernent la même batterie ?"))return;try{await api("/api/history/battery-continuity","POST",{confirm:true});toast("Continuité déclarée. Relancez une analyse pour évaluer la tendance.");}catch(e){toast(e.message);}});
+$("#clear-history").addEventListener("click",async()=>{if(!confirmLocalized("Effacer toutes les analyses enregistrées localement ? Cette action est définitive."))return;try{await api("/api/history/clear","POST",{confirm:true});await refreshHistory();toast("Historique effacé.");}catch(e){toast(e.message);}});
 $("#export-json").addEventListener("click",()=>{if(!currentReport)return;const url=URL.createObjectURL(new Blob([JSON.stringify(currentReport,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="deviceatlas-rapport.json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);});
 $("#export-pdf").addEventListener("click",()=>{if(currentReport)window.print();});
 if(window.AtlasLifetime) window.AtlasLifetime.onChange(value=>{if(!currentReport)return;if(value){currentReport.user_assumptions=value;currentReport.user_assumptions_text=$("#life-user-result").textContent;}else{delete currentReport.user_assumptions;delete currentReport.user_assumptions_text;}renderPrint(currentReport);});

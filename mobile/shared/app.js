@@ -1,4 +1,5 @@
 "use strict";
+function confirmLocalized(message) { return window.confirm(window.AtlasI18n?.t(message) || message); }
 const $ = selector => document.querySelector(selector);
 const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let mobileReport = null;
@@ -82,7 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
   $("#share-report").addEventListener("click", mobileShare);
   if(window.AtlasLifetime) window.AtlasLifetime.onChange(value=>{if(!mobileReport)return;if(value){mobileReport.user_assumptions=value;mobileReport.user_assumptions_text=$("#life-user-result").textContent;}else{delete mobileReport.user_assumptions;delete mobileReport.user_assumptions_text;}});
   $("#mobile-history-toggle").addEventListener("change",event=>{try{const enabled=event.target.checked;if(window.AtlasNative && typeof window.AtlasNative.setHistoryEnabled === "function")window.deviceAtlasHistoryReceive(JSON.parse(window.AtlasNative.setHistoryEnabled(enabled)));else if(window.webkit?.messageHandlers?.atlas)window.webkit.messageHandlers.atlas.postMessage({action:"history_enable",enabled});else throw Error();}catch(_){event.target.checked=!event.target.checked;$("#mobile-history-status").textContent="Activation indisponible.";}});
-  $("#mobile-history-clear").addEventListener("click",()=>{if(!window.confirm("Effacer définitivement tous les relevés enregistrés sur cet appareil ?"))return;try{if(window.AtlasNative && typeof window.AtlasNative.clearHistory === "function")window.deviceAtlasHistoryReceive(JSON.parse(window.AtlasNative.clearHistory()));else if(window.webkit?.messageHandlers?.atlas)window.webkit.messageHandlers.atlas.postMessage({action:"history_clear"});}catch(_){$("#mobile-history-status").textContent="Impossible d'effacer l'historique.";}});
+  $("#mobile-history-clear").addEventListener("click",()=>{if(!confirmLocalized("Effacer définitivement tous les relevés enregistrés sur cet appareil ?"))return;try{if(window.AtlasNative && typeof window.AtlasNative.clearHistory === "function")window.deviceAtlasHistoryReceive(JSON.parse(window.AtlasNative.clearHistory()));else if(window.webkit?.messageHandlers?.atlas)window.webkit.messageHandlers.atlas.postMessage({action:"history_clear"});}catch(_){$("#mobile-history-status").textContent="Impossible d'effacer l'historique.";}});
   $("#mobile-history-list").addEventListener("click",event=>{const button=event.target.closest("[data-index]");if(button && mobileHistory[Number(button.dataset.index)])window.deviceAtlasReceive(mobileHistory[Number(button.dataset.index)]);});
   mobileRefreshHistory();
 });
